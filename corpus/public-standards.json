@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "body_of_knowledge": "Enterprise Security Architecture for the Machine Era (ESA-ME)",
+  "parent_bodies": [
+    "Explicit Security",
+    "Cybersecurity at Machine Speed (AI-Native Cybersecurity Operating Model)"
+  ],
+  "notice": "Public scholarly bibliography and open standards index only. No copyrighted third-party texts are stored or distributed in this repository.",
+  "scholarly_lineage": [
+    {
+      "id": "sabsa_2005",
+      "citation": "Sherwood, J., Clark, A., & Lynas, D. (2005). Enterprise Security Architecture: A Business-Driven Approach. CMP Books.",
+      "trademark_owner": "The SABSA Institute (SABSA is a registered trademark)",
+      "relationship": "Cited historical lineage only; no copyrighted text, diagrams, or tables reproduced."
+    },
+    {
+      "id": "togaf_g152_2016",
+      "citation": "The Open Group Security Forum & The SABSA Institute (2016). Integrating Risk and Security within a TOGAF Enterprise Architecture (Document G152). The Open Group.",
+      "trademark_owner": "The Open Group (TOGAF is a registered trademark)",
+      "relationship": "Cited historical lineage only; no copyrighted text or diagrams reproduced."
+    }
+  ],
+  "open_and_public_standards": [
+    {
+      "id": "oecd_1992",
+      "title": "Guidelines for the Security of Information Systems",
+      "publisher": "OECD",
+      "year": 1992,
+      "url": "https://one.oecd.org/document/OCDE/GD%2892%29190/en/pdf",
+      "relevance": "Explicit accountability (Principle 1) and proportionality (Principle 5)."
+    },
+    {
+      "id": "nist_sp_800_12r1",
+      "title": "NIST SP 800-12 Rev. 1: An Introduction to Information Security",
+      "publisher": "NIST",
+      "year": 2017,
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf",
+      "relevance": "Eight enduring security elements including mission support, proportionality, and accountability."
+    },
+    {
+      "id": "nist_sp_800_160_v1r1",
+      "title": "NIST SP 800-160 Vol. 1 Rev. 1: Engineering Trustworthy Secure Systems",
+      "publisher": "NIST",
+      "year": 2022,
+      "url": "https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final",
+      "relevance": "ISO/IEC/IEEE 15288 systems security engineering lifecycle and traceability."
+    },
+    {
+      "id": "nist_sp_800_160_v2r1",
+      "title": "NIST SP 800-160 Vol. 2 Rev. 1: Developing Cyber-Resilient Systems",
+      "publisher": "NIST",
+      "year": 2021,
+      "url": "https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final",
+      "relevance": "Cyber-resilient architecture, containment, and trustworthy recovery."
+    },
+    {
+      "id": "nist_sp_800_207",
+      "title": "NIST SP 800-207: Zero Trust Architecture",
+      "publisher": "NIST",
+      "year": 2020,
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "relevance": "Policy Decision Points, Policy Enforcement Points, and explicit per-request trust evaluation."
+    },
+    {
+      "id": "nist_ai_rmf_600_1",
+      "title": "NIST AI Risk Management Framework (AI RMF 1.0) & Generative AI Profile (AI 600-1)",
+      "publisher": "NIST",
+      "year": 2024,
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "relevance": "Govern, Map, Measure, and Manage functions for socio-technical AI risk."
+    },
+    {
+      "id": "nist_nccoe_caisi_agent_iam_2026",
+      "title": "NIST NCCoE Software & AI Agent Identity and Authorization Concept Paper & CAISI AI Agent Standards Initiative",
+      "publisher": "NIST",
+      "year": 2026,
+      "url": "https://www.nccoe.nist.gov/news-insights/new-concept-paper-identity-and-authority-software-agents",
+      "relevance": "Separating deterministic external access control from prompt guardrails, cryptographic agent identities, and attenuated delegation."
+    },
+    {
+      "id": "csa_maestro_2025",
+      "title": "CSA MAESTRO: Multi-Agent Environment, Security, Threat, Risk, and Outcome",
+      "publisher": "Cloud Security Alliance",
+      "year": 2025,
+      "url": "https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro",
+      "relevance": "Seven-layer threat-modeling framework for multi-agent AI stacks."
+    },
+    {
+      "id": "owasp_agentic_2026",
+      "title": "OWASP Top 10 for Agentic Applications for 2026 (ASI01-ASI10)",
+      "publisher": "OWASP Foundation",
+      "year": 2025,
+      "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+      "relevance": "Multi-agent autonomy, RAG/memory poisoning, tool abuse, MCP/A2A protocols, and cascading failures."
+    },
+    {
+      "id": "finos_calm_2026",
+      "title": "FINOS CALM: Common Architecture Language Model (Graduated 2026)",
+      "publisher": "FINOS / Linux Foundation",
+      "year": 2026,
+      "url": "https://www.finos.org/blog/calm-graduation",
+      "relevance": "JSON Schema architecture specifications, CI/CD Spectral linting, and MCP servers."
+    },
+    {
+      "id": "cncf_cedar_opa",
+      "title": "Cedar Policy Language (CNCF Sandbox 2025) & Open Policy Agent (CNCF Graduated)",
+      "publisher": "CNCF",
+      "year": 2025,
+      "url": "https://www.cncf.io/projects/cedar/",
+      "relevance": "Default-deny deterministic policy engines for destination enforcement gates."
+    }
+  ]
+}

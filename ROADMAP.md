@@ -27,4 +27,4 @@ Objective: Complete the executive-to-runtime loop and test community adoption.
 
 - **3.1 Part IV Economics & Worked Case Playbooks:** Publish complete CFO-grade value realization worksheets (combining Open FAIR loss avoidance with safe autonomous throughput, governance cost, leakage, and wrongful-refusal cost) across three worked cases (emergency lodging, contractual recovery bid, autonomous refund agent).
 - **3.2 Road-Trip Adoption Guide:** Publish a practical single-value-stream starting guide so a team can apply ESA-ME to one high-consequence service in under two weeks.
-- **3.3 Community RFC & ESA-ME v1.0 Release:** Run an open public comment period, finalize license choice (CC BY 4.0 vs. CC BY-SA 4.0 for prose alongside MIT/Apache 2.0 for schemas and policy code), and tag v1.0.
+- **3.3 Community RFC & ESA-ME v1.0 Release:** Run an open public comment period and tag v1.0 under the locked open license (`CC BY 4.0` for prose and diagrams, `MIT` for schemas and policy code).

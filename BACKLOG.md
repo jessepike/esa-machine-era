@@ -8,7 +8,7 @@ Owner: **ESA-ME Product Manager** (high-level backlog, prioritization, and publi
 - [x] **ESA-002:** Ship automated copyright, trademark, leak, and 18-word local corpus overlap scanner (`scripts/check_public_hygiene.py`), local pre-commit hook, and GitHub Actions CI gate.
 - [x] **ESA-003:** Scrub public repo of local PDF ingestion tooling and private draft references; replace raw corpus manifest with scholarly/open `corpus/public-standards.json`.
 - [x] **ESA-004:** Create and register dedicated **ESA-ME Product Manager** agent (`esa-me-pm`) via Forge to own ongoing backlog triage, roadmap hygiene, external review coordination, and private-to-public promotion readiness.
-- [ ] **ESA-005:** Decide final public prose license (keep `CC BY 4.0` + `MIT` or switch to `CC BY-SA 4.0` + `Apache 2.0`) and record the decision in `CHARTER.md` and `LICENSE`.
+- [x] **ESA-005:** Lock public open license at `CC BY 4.0` for prose and diagrams plus `MIT` for schemas and code in `CHARTER.md`, `LICENSE`, and `docs/modern-edition-outline.md`.
 
 ## P1: Part I & Part II Normative Specifications (Phase 1 Core)
 

@@ -40,6 +40,11 @@ ESA-ME enforces a strict two-repository split documented in [PUBLIC-BOUNDARY.md]
 
 Contributors and AI agents must never commit copyrighted PDFs, verbatim copyrighted book excerpts, local paths, private notes, or credentials to the public repository.
 
-## 5. Attribution & Non-Affiliation Notice
+## 5. Open Licensing Decision (Locked)
+
+- **Original Prose & Diagrams:** Creative Commons Attribution 4.0 International (`CC BY 4.0`), keeping enterprise adoption and community citation frictionless without share-alike barriers.
+- **Schemas, Policy Templates & Code:** MIT License (`MIT`), matching [LICENSE](LICENSE).
+
+## 6. Attribution & Non-Affiliation Notice
 
 SABSA is a registered trademark of The SABSA Institute. TOGAF is a registered trademark of The Open Group. ESA-ME is an independent open body of knowledge and is not affiliated with, endorsed by, or derived from copyrighted materials of The SABSA Institute or The Open Group.

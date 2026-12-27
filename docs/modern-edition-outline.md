@@ -50,8 +50,8 @@ Working code and schemas shipped alongside prose so platform engineers can adopt
 - **Worked End-to-End Cases:** Flood relief emergency lodging (hidden "confirmed" assumption and proportionality), 4-hour recovery contractual bid (separating target, scoped test evidence, commitment authority, and disclosure authority), and the $250 autonomous refund agent (design exposure versus unverified live exposure).
 - **Road-Trip Adoption Method:** Starting with one consequential value stream, verifying baseline efficacy before trusting legacy controls, planning the next leg in detail while keeping later stops adaptive, and replacing periodic Architecture Review Boards with continuous conformance checks.
 
-## 4. Open Licensing & Governance Proposal
+## 4. Open Licensing & Governance (Locked)
 
-- **Prose & Diagrams:** Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) or CC BY 4.0 (aligned with repository `LICENSE`, open for Jesse's final choice).
-- **Schemas, Policy Templates & Reference Code:** MIT or Apache 2.0.
+- **Prose & Diagrams:** Creative Commons Attribution 4.0 International (`CC BY 4.0`).
+- **Schemas, Policy Templates & Reference Code:** MIT License (`MIT`).
 - **Versioning:** Semantic versioning in Git with multi-model and peer-practitioner review packets tracked openly.

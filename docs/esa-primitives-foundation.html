@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Security Architecture Foundations | SABSA, TOGAF, Explicit Security &amp; Machine Speed</title>
+<style>
+/* ==========================================================================
+ * Attention-First UI/UX Base Stylesheet (80% Portable Core, light theme only)
+ * ========================================================================== */
+:root {
+  --bg: #ffffff;
+  --surface: #f7faff;
+  --surface-2: #f1f5f9;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --line-soft: #eef2f7;
+  --grid-dot: rgba(15, 23, 42, 0.042);
+
+  /* 20% Domain Accent: Institutional Midnight Navy + Architectural Slate */
+  --accent: #172554;
+  --accent-hover: #0f1c3f;
+  --accent-signal: #1d4ed8;
+  --accent-soft: #eef4fc;
+  --accent-border: #c7d7ef;
+  --accent-ring: rgba(23, 37, 84, 0.16);
+  --accent-ink: #ffffff;
+  --hero-bg: linear-gradient(135deg, #f8fafc 0%, #eef4fc 56%, #f4f7fb 100%);
+  --hero-border: #d4dfee;
+
+  /* Semantic Status Tokens */
+  --ok: #047857;
+  --ok-soft: #ecfdf5;
+  --ok-border: #a7f3d0;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --navy: #0f172a;
+
+  /* Radii, Typography & Elevation */
+  --radius-hero: 18px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+  --shadow-focus: 0 14px 34px -12px rgba(15, 23, 42, 0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14.5px;
+  line-height: 1.56;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(var(--grid-dot) 1.1px, transparent 1.1px);
+  background-size: 28px 28px;
+}
+button, input, select, textarea { font-family: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Centered Quiet Shell */
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 12px 24px 64px;
+}
+
+/* Quiet Top Bar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0 14px;
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+.brand-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.brand-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 0; background: transparent; padding: 4px 8px 4px 2px; border-radius: 8px;
+  color: var(--ink); font-weight: 700; font-size: 14.5px; letter-spacing: -0.015em;
+}
+.brand-btn:hover { background: var(--surface); }
+.context-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--ink-2); font-size: 12px; font-weight: 600;
+}
+.context-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.context-dot.editing { background: var(--amber); }
+
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* Role Aperture Switcher */
+.lens-pill {
+  display: inline-flex; align-items: center;
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px; gap: 2px;
+}
+.lens-stop {
+  border: 0; background: transparent; color: var(--muted);
+  font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.lens-stop.active, .lens-stop[aria-pressed="true"] {
+  background: var(--card); color: var(--accent);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--ink-2); font-size: 12px; font-weight: 600;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.chip-btn:hover { background: var(--surface); border-color: var(--accent-border); }
+.chip-btn.accent-chip { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.chip-btn.edit-active { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.kbd {
+  font-family: var(--mono); font-size: 10px; color: var(--muted);
+  background: var(--surface-2); padding: 1px 5px; border-radius: 4px;
+}
+
+/* Visual-First Focal Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  padding: 30px 32px 26px;
+  border-radius: var(--radius-hero);
+  border: 1px solid var(--hero-border);
+  background: var(--hero-bg);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.55fr);
+  gap: 24px;
+  align-items: center;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 12px;
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(26px, 2.9vw, 34px); line-height: 1.15;
+  letter-spacing: -0.028em; color: var(--ink);
+}
+.hero-sub {
+  margin: 0 0 18px; color: var(--ink-2); font-size: 14.8px; line-height: 1.54; max-width: 64ch;
+}
+.hero-thesis {
+  margin: 0 0 20px; padding: 11px 15px; border-left: 3px solid var(--accent-signal);
+  background: rgba(255, 255, 255, 0.78); border-radius: 0 8px 8px 0;
+  font-size: 13.5px; color: var(--ink); max-width: 64ch;
+}
+.hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 19px; border: 0; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 13px; font-weight: 650;
+  box-shadow: 0 8px 18px -8px var(--accent);
+  transition: transform 0.15s, background 0.15s;
+}
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--ink);
+  font-size: 13px; font-weight: 600;
+  transition: border-color 0.15s, background 0.15s;
+}
+.btn-secondary:hover { border-color: var(--accent-border); background: var(--surface); }
+
+/* Hero Summary Cards + Spotlight-and-Dim */
+.summary-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px; margin-top: 22px;
+}
+.focus-card {
+  text-align: left; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 15px 17px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s, box-shadow 0.2s;
+}
+.focus-card:hover { border-color: var(--accent-border); transform: translateY(-2px); box-shadow: var(--shadow-focus); }
+.focus-group.has-focus .focus-card { opacity: 0.38; transform: scale(0.985); }
+.focus-group.has-focus .focus-card.focused {
+  opacity: 1; transform: translateY(-3px) scale(1.01);
+  border-color: var(--accent); box-shadow: var(--shadow-focus);
+}
+.fc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.fc-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.fc-num { font-size: 24px; font-weight: 750; letter-spacing: -0.03em; color: var(--accent); line-height: 1.1; }
+.fc-arrow { color: var(--muted); font-size: 14px; flex-shrink: 0; }
+.fc-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--ink-2); }
+
+/* Inline Level-1 Reveal Panel */
+.reveal-panel {
+  margin-top: 14px; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px 22px;
+  transition: border-color 0.2s;
+}
+.reveal-panel.active { border-color: var(--accent-border); }
+.reveal-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: start; }
+.reveal-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.reveal-callout {
+  background: var(--amber-soft); border-left: 3px solid var(--amber);
+  padding: 12px 15px; border-radius: 8px; font-size: 13.2px; color: var(--ink); line-height: 1.48;
+}
+
+/* Edit Banner */
+.edit-banner {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius-sm);
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ink);
+}
+body.edit-mode .edit-banner { display: flex; }
+.edit-banner-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* Section Layout */
+.section {
+  margin-top: 28px;
+}
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.section-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-signal);
+  margin-bottom: 4px;
+}
+.section-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+.section-desc {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 13.8px;
+  max-width: 72ch;
+}
+
+/* Diagram Studio Card */
+.card-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.diagram-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-soft);
+  flex-wrap: wrap;
+}
+.tab-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.tab-btn:hover { background: var(--card); border-color: var(--line); }
+.tab-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+.diagram-body {
+  padding: 18px 20px 20px;
+}
+.diagram-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.diagram-caption h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.diagram-caption p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.svg-stage {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  padding: 10px;
+}
+.svg-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 680px;
+}
+.svg-clickable { cursor: pointer; transition: opacity 0.16s ease, transform 0.16s ease; }
+.svg-clickable:hover { opacity: 0.88; }
+
+.diagram-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.filter-pill {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.filter-pill:hover { border-color: var(--accent-border); background: var(--surface); }
+.filter-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+/* Badges */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 650; padding: 2px 8px;
+  border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--ink-2); white-space: nowrap;
+}
+.badge.ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+.badge.amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+.badge.danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+.badge.accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+/* Workflow Rows for Primitives */
+.workflow-list {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.prim-row {
+  border-bottom: 1px solid var(--line-soft);
+  transition: background 0.14s;
+}
+.prim-row:last-child { border-bottom: 0; }
+.prim-row-btn {
+  width: 100%; border: 0; background: transparent;
+  padding: 14px 18px; text-align: left;
+  display: grid; grid-template-columns: minmax(0, 1.45fr) auto auto;
+  align-items: center; gap: 14px;
+}
+.prim-row-btn:hover { background: var(--surface); }
+.prim-main { min-width: 0; }
+.prim-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.prim-name { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.prim-summary { font-size: 13px; color: var(--ink-2); margin-top: 3px; line-height: 1.45; }
+.prim-meta-line { font-size: 11.5px; color: var(--muted); margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* 4-Axis Mini Rating Strip */
+.rating-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 58px);
+  gap: 6px;
+}
+.r-cell {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 4px 6px;
+  text-align: center;
+}
+.r-lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: block; }
+.r-val { font-size: 13.5px; font-weight: 750; color: var(--ink); }
+.r-val.high { color: var(--ok); }
+.r-val.mid { color: var(--amber); }
+.r-val.low { color: var(--danger); }
+
+.prim-expand {
+  display: none;
+  padding: 0 18px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--line-soft);
+}
+.prim-row.expanded .prim-expand { display: block; }
+.expand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 14px;
+}
+.detail-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.detail-box h4 {
+  margin: 0 0 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.detail-box p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+
+/* Inline Edit Controls inside Expand / Drawer */
+.edit-only { display: none; }
+body.edit-mode .edit-only { display: block; }
+body.edit-mode .edit-only-flex { display: flex; }
+.edit-only-flex { display: none; }
+
+.editable-field {
+  border-radius: 6px;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+body.edit-mode .editable-field {
+  background: #fffdf5;
+  box-shadow: inset 0 0 0 1px var(--amber-border);
+  padding: 4px 7px;
+}
+.rating-editor {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius-sm);
+}
+.rating-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.rating-editor select {
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+/* Two-Column Synthesis Grids */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.info-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.info-card h3 {
+  margin: 0 0 8px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.info-card p {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.54;
+}
+.info-card p:last-child { margin-bottom: 0; }
+.clean-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13.3px;
+  color: var(--ink-2);
+}
+.clean-list li { margin-bottom: 6px; }
+
+/* Gap Cards */
+.gap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.gap-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gap-card:hover { border-color: var(--accent-border); }
+.gap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.gap-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.gap-contrast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.gap-pane {
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 12.4px;
+  line-height: 1.45;
+}
+.gap-pane.then { background: var(--surface-2); color: var(--ink-2); }
+.gap-pane.now { background: var(--accent-soft); color: var(--ink); }
+.gap-pane-lbl { font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 3px; color: var(--muted); }
+.gap-pane.now .gap-pane-lbl { color: var(--accent); }
+.gap-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding-top: 6px; border-top: 1px solid var(--line-soft);
+  font-size: 12px; color: var(--muted);
+}
+
+/* Case Study Strip */
+.case-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.case-tag { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent-signal); }
+.case-card h4 { margin: 0; font-size: 14.8px; font-weight: 700; color: var(--ink); }
+.case-card p { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.48; }
+
+/* Slide-Over Level-2 Inspector Drawer */
+.drawer-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(4px); z-index: 60;
+  display: none; justify-content: flex-end;
+}
+.drawer-backdrop.open { display: flex; }
+.drawer-panel {
+  width: min(760px, 94vw); height: 100%; background: var(--card);
+  border-left: 1px solid var(--line); padding: 26px 28px; overflow-y: auto;
+  box-shadow: var(--shadow-focus);
+  display: flex; flex-direction: column; gap: 16px;
+}
+.drawer-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+  border-bottom: 1px solid var(--line-soft); padding-bottom: 14px;
+}
+.drawer-title { font-family: var(--display); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 0; color: var(--ink); }
+.drawer-block {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+}
+.drawer-block h4 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+.drawer-block p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.54; }
+
+/* Review Comments inside Drawer */
+.comment-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.comment-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 11.5px; color: var(--muted); margin-bottom: 4px;
+}
+.comment-form {
+  display: flex; flex-direction: column; gap: 8px; margin-top: 8px;
+}
+.comment-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field-input, .field-textarea, .field-select {
+  width: 100%; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--ink); font-size: 13px;
+}
+.field-textarea { min-height: 70px; resize: vertical; }
+
+/* Command Search & Export Modals */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(4px); z-index: 70;
+  display: none; align-items: flex-start; justify-content: center; padding-top: 64px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  width: min(660px, calc(100% - 28px)); background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-focus); overflow: hidden;
+  max-height: 680px; display: flex; flex-direction: column;
+}
+.modal-head {
+  padding: 14px 18px; border-bottom: 1px solid var(--line-soft);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.modal-body { padding: 16px 18px; overflow-y: auto; }
+.search-hit {
+  width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line-soft);
+  background: transparent; padding: 10px 12px; display: flex; justify-content: space-between; gap: 10px;
+}
+.search-hit:hover { background: var(--surface); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 20px; right: 20px; z-index: 90;
+  background: var(--navy); color: #ffffff;
+  padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  box-shadow: var(--shadow-focus);
+  opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Whisper-Quiet Provenance Footer */
+.foot {
+  margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  flex-wrap: wrap; font-size: 12px; color: var(--muted);
+}
+.foot-link {
+  border: 0; background: transparent; padding: 0; color: var(--accent);
+  font-size: 12px; font-weight: 650;
+}
+.foot-link:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .shell { padding: 10px 14px 48px; }
+  .hero { padding: 22px 18px 20px; }
+  .hero-grid, .summary-grid, .reveal-grid, .two-col, .three-col, .gap-grid, .expand-grid, .gap-contrast, .rating-editor, .comment-row {
+    grid-template-columns: 1fr;
+  }
+  .prim-row-btn { grid-template-columns: 1fr; }
+  .rating-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media print {
+  body::before, .topbar, .edit-banner, .filter-bar, .drawer-backdrop, .modal-backdrop, .toast { display: none !important; }
+  .prim-expand { display: block !important; }
+  .shell { max-width: none; padding: 0; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- Quiet Top Bar -->
+  <header class="topbar">
+    <div class="brand-group">
+      <button type="button" class="brand-btn" id="btn-home" title="Scroll to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="#172554" stroke-width="1.8"/>
+          <path d="M7 9h10M7 12h7M7 15h10" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        ESA Foundations Workbench
+      </button>
+      <span class="context-pill" id="status-pill">
+        <span class="context-dot" id="status-dot"></span>
+        <span id="status-text">SABSA 2005 + TOGAF 2016 + Machine Speed</span>
+      </span>
+    </div>
+
+    <div class="top-actions">
+      <div class="lens-pill" role="group" aria-label="Audience lens">
+        <button type="button" class="lens-stop active" data-lens="executive" aria-pressed="true">Executive</button>
+        <button type="button" class="lens-stop" data-lens="architect" aria-pressed="false">Architect</button>
+        <button type="button" class="lens-stop" data-lens="reviewer" aria-pressed="false">Reviewer</button>
+      </div>
+      <button type="button" class="chip-btn" id="btn-edit-mode" aria-pressed="false">Edit &amp; Annotate</button>
+      <button type="button" class="chip-btn" id="btn-search">Search <span class="kbd">/</span></button>
+      <button type="button" class="chip-btn accent-chip" id="btn-export">Export &amp; Share</button>
+    </div>
+  </header>
+
+  <!-- Visual-First Focal Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" id="hero-eyebrow">Foundational Architecture Synthesis · Editable Reference</div>
+        <h1 id="hero-title">What survives from 20 years of enterprise security architecture, and what the machine age requires next</h1>
+        <p class="hero-sub" id="hero-sub">
+          An interactive review artifact separating the load-bearing primitives in Sherwood, Clark and Lynas (2005) and the Open Group TOGAF Risk and Security Guide (2016) from the static mechanics that turned programs into shelfware, mapped directly to Explicit Security and Cybersecurity at Machine Speed.
+        </p>
+        <div class="hero-thesis" id="hero-thesis">
+          Working thesis: What if the machine age finally gives us the means to practice cybersecurity the way we have understood for decades that it should be practiced, while simultaneously making it increasingly dangerous to do otherwise?
+        </div>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-primary" id="cta-maps">Explore the 4 Architecture Maps</button>
+          <button type="button" class="btn-secondary" id="cta-rubric">Inspect Primitives &amp; 4-Axis Ratings</button>
+          <button type="button" class="btn-secondary" id="cta-gaps">Jump to the 10 Machine-Age Gaps</button>
+        </div>
+      </div>
+
+      <!-- Bespoke Subject SVG Emblem -->
+      <div aria-hidden="true">
+        <svg viewBox="0 0 260 220" width="100%" style="max-width:260px;display:block;margin:0 auto;">
+          <defs>
+            <linearGradient id="emblemGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#eef4fc"/>
+              <stop offset="100%" stop-color="#ffffff"/>
+            </linearGradient>
+          </defs>
+          <rect x="8" y="8" width="244" height="204" rx="16" fill="url(#emblemGrad)" stroke="#c7d7ef" stroke-width="1.4"/>
+          <!-- Top: Intent -->
+          <rect x="18" y="22" width="224" height="28" rx="8" fill="#172554"/>
+          <text x="130" y="40" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700" font-family="-apple-system,sans-serif">INTENT &amp; BUSINESS ATTRIBUTES</text>
+          <!-- Middle Left: SABSA + TOGAF Core -->
+          <rect x="18" y="64" width="104" height="62" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text x="70" y="84" text-anchor="middle" fill="#172554" font-size="9" font-weight="700" font-family="-apple-system,sans-serif">2005 / 2016 CORE</text>
+          <text x="70" y="99" text-anchor="middle" fill="#475569" font-size="8.2" font-family="-apple-system,sans-serif">Traceability · Trust</text>
+          <text x="70" y="112" text-anchor="middle" fill="#475569" font-size="8.2" font-family="-apple-system,sans-serif">Domains · Loops</text>
+          <!-- Middle Right: Machine-Age Extensions -->
+          <rect x="138" y="64" width="104" height="62" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4 2.5"/>
+          <text x="190" y="84" text-anchor="middle" fill="#92400e" font-size="9" font-weight="700" font-family="-apple-system,sans-serif">MACHINE-AGE GAPS</text>
+          <text x="190" y="99" text-anchor="middle" fill="#78350f" font-size="8.2" font-family="-apple-system,sans-serif">Agents · Context</text>
+          <text x="190" y="112" text-anchor="middle" fill="#78350f" font-size="8.2" font-family="-apple-system,sans-serif">Gates · Omissions</text>
+          <!-- Bridge Arrows -->
+          <line x1="122" y1="95" x2="138" y2="95" stroke="#1d4ed8" stroke-width="1.6"/>
+          <line x1="70" y1="50" x2="70" y2="64" stroke="#64748b" stroke-width="1.3"/>
+          <line x1="190" y1="50" x2="190" y2="64" stroke="#64748b" stroke-width="1.3"/>
+          <!-- Lower Bridge: Independent Evidence -->
+          <rect x="18" y="140" width="224" height="26" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2"/>
+          <text x="130" y="156.5" text-anchor="middle" fill="#047857" font-size="8.2" font-weight="700" font-family="-apple-system,sans-serif">INDEPENDENT EVIDENCE (TS1-TS4)</text>
+          <line x1="70" y1="126" x2="70" y2="140" stroke="#047857" stroke-width="1.3"/>
+          <line x1="190" y1="126" x2="190" y2="140" stroke="#047857" stroke-width="1.3"/>
+          <!-- Bottom: Human Value Realization -->
+          <rect x="18" y="176" width="224" height="26" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="130" y="192.5" text-anchor="middle" fill="#0f172a" font-size="8.2" font-weight="700" font-family="-apple-system,sans-serif">HUMAN VALUE &amp; PROPORTIONALITY</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 3 Hero Summary Cards (Spotlight-and-Dim) -->
+    <div class="summary-grid focus-group" id="hero-cards">
+      <button type="button" class="focus-card" data-focus="core">
+        <div class="fc-head">
+          <div>
+            <div class="fc-title">Load-Bearing Book Primitives</div>
+            <div class="fc-num" id="stat-core">13 / 15</div>
+          </div>
+          <span class="fc-arrow">&#8594;</span>
+        </div>
+        <div class="fc-meta" id="stat-core-meta">13 structurally essential, 2 scaffolding patterns to invert</div>
+      </button>
+
+      <button type="button" class="focus-card" data-focus="goldmines">
+        <div class="fc-head">
+          <div>
+            <div class="fc-title">Dormant Goldmines for AI Era</div>
+            <div class="fc-num" id="stat-gold">6</div>
+          </div>
+          <span class="fc-arrow">&#8594;</span>
+        </div>
+        <div class="fc-meta" id="stat-gold-meta">Low 20-year adoption (&le;2/5), high AI-era leverage (&ge;4/5)</div>
+      </button>
+
+      <button type="button" class="focus-card" data-focus="gaps">
+        <div class="fc-head">
+          <div>
+            <div class="fc-title">Missing in 2005 / 2016 Books</div>
+            <div class="fc-num" id="stat-gaps">10</div>
+          </div>
+          <span class="fc-arrow">&#8594;</span>
+        </div>
+        <div class="fc-meta" id="stat-gaps-meta">Brand-new architectural gaps required at machine speed</div>
+      </button>
+    </div>
+
+    <!-- Level-1 Inline Reveal Panel -->
+    <div class="reveal-panel" id="hero-reveal">
+      <div class="reveal-grid">
+        <div>
+          <div class="reveal-label" id="reveal-label">Key Takeaway · Click any summary card above to spotlight</div>
+          <p id="reveal-text" style="margin:0;color:var(--ink-2);font-size:13.8px;">
+            Most of SABSA (2005) and the TOGAF Risk and Security Guide (2016) failed in enterprises because manual upkeep cost more than teams could sustain, not because the underlying ideas were wrong. Six load-bearing primitives saw low 20-year adoption yet become vital when AI agents operate faster than people can review. Ten additional primitives were never in those books and must be engineered from first principles.
+          </p>
+        </div>
+        <div class="reveal-callout" id="reveal-callout">
+          <strong>Rating approach verdict:</strong> Yes, rating helps, provided we keep four separate axes (Load-Bearing Rigor, External Corroboration, 20-Year Adoption, AI-Era Leverage) instead of averaging them into one score. One combined score would hide the dormant goldmines.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Edit Mode Toolbar -->
+  <div class="edit-banner" id="edit-banner">
+    <div>
+      <strong>Edit &amp; Review Mode is active.</strong> Click any highlighted text to edit it, adjust 1 to 5 ratings to re-plot the quadrant live, or open any item to add reviewer comments. Changes save automatically in your browser.
+    </div>
+    <div class="edit-banner-actions">
+      <button type="button" class="chip-btn" id="btn-add-item">+ Propose Primitive or Gap</button>
+      <button type="button" class="chip-btn accent-chip" id="btn-save-html-inline">Save Updated HTML</button>
+      <button type="button" class="chip-btn" id="btn-reset-edits">Reset to Baseline</button>
+    </div>
+  </div>
+
+  <!-- SECTION 1: 4 ARCHITECTURE REFERENCE VISUALS -->
+  <section class="section" id="sec-maps">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">1 · Architecture Reference Visuals</div>
+        <h2 class="section-title">How the book primitives, operating model, and machine-age gaps connect</h2>
+        <p class="section-desc">Switch between four architecture views. Click any primitive dot or architectural block inside a diagram to inspect citations, standards corroboration, and edit notes.</p>
+      </div>
+    </div>
+
+    <div class="card-panel">
+      <div class="diagram-tabs">
+        <div class="tab-group" role="tablist" aria-label="Architecture reference views">
+          <button type="button" class="tab-btn active" data-diagram="quadrant" role="tab" aria-selected="true">1. Adoption vs. AI Leverage (Live)</button>
+          <button type="button" class="tab-btn" data-diagram="stack" role="tab" aria-selected="false">2. Cross-Framework Stack Map</button>
+          <button type="button" class="tab-btn" data-diagram="graph" role="tab" aria-selected="false">3. Machine-Age Dependency Graph</button>
+          <button type="button" class="tab-btn" data-diagram="bridge" role="tab" aria-selected="false">4. Book Coverage vs. 10 Gaps</button>
+        </div>
+        <span class="badge accent" id="diagram-live-tag">Click any node to inspect</span>
+      </div>
+      <div class="diagram-body">
+        <div class="diagram-caption">
+          <div>
+            <h3 id="diag-title">20-Year Enterprise Adoption vs. AI-Era Leverage</h3>
+            <p id="diag-sub">Live scatter plot generated from the 15 book primitives below. Adjusting ratings in Edit Mode moves points immediately.</p>
+          </div>
+        </div>
+        <div class="svg-stage" id="svg-stage"></div>
+        <div class="diagram-legend" id="diag-legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PRIMITIVES EXPLORER & 4-AXIS RUBRIC -->
+  <section class="section" id="sec-primitives">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">2 · Load-Bearing Primitives &amp; 4-Axis Rubric</div>
+        <h2 class="section-title">SABSA (2005) and TOGAF Risk &amp; Security (2016) evaluated</h2>
+        <p class="section-desc" id="prim-section-desc">
+          Fifteen core elements audited for structural weight, external corroboration, 20-year adoption, and AI-era leverage. Expand any row for quick comparison or open the inspector drawer for full page citations, standards, and reviewer notes.
+        </p>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-pills" id="prim-filters">
+        <button type="button" class="filter-pill active" data-filter="all">All (15)</button>
+        <button type="button" class="filter-pill" data-filter="goldmine">Dormant Goldmines</button>
+        <button type="button" class="filter-pill" data-filter="load_bearing">Load-Bearing Core</button>
+        <button type="button" class="filter-pill" data-filter="invert">Invert / Retire</button>
+        <button type="button" class="filter-pill" data-filter="sabsa">SABSA 2005</button>
+        <button type="button" class="filter-pill" data-filter="togaf">TOGAF 2016</button>
+        <button type="button" class="filter-pill" data-filter="commented">Has Reviewer Notes</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);">
+        <span>Sort:</span>
+        <select id="prim-sort" class="field-select" style="width:auto;padding:5px 9px;font-size:12px;">
+          <option value="default">Architecture Layer Order</option>
+          <option value="gap">Largest AI-Leverage vs. Adoption Gap</option>
+          <option value="rigor">Highest Load-Bearing Rigor</option>
+          <option value="adoption">Lowest 20-Year Adoption First</option>
+          <option value="corroboration">Strongest External Corroboration</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="workflow-list" id="primitives-list"></div>
+  </section>
+
+  <!-- SECTION 3: 20-YEAR ADOPTION AUTOPSY & RATING METHODOLOGY -->
+  <section class="section" id="sec-adoption">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">3 · 20-Year Enterprise Record &amp; Rating Method</div>
+        <h2 class="section-title">Why strong architecture became shelfware, and how to score it honestly</h2>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="info-card">
+        <h3>What organizations actually used vs. left on the shelf (2005 to 2025)</h3>
+        <p>
+          Over two decades, enterprises reliably adopted the fragments that mapped cleanly to compliance audits or procurement lines: coarse policy hierarchies, perimeter and zone diagrams, high-level asset classification labels, static risk registers, and point control catalogs.
+        </p>
+        <p>
+          They routinely abandoned the relational backbone that gave SABSA and TOGAF their power: Business Attributes Profiles with quantitative metrics, two-way traceability chains, formal non-transitive trust frameworks, time-based control loops (`P &gt; D + R`), and closed-loop assurance tied back to business value.
+        </p>
+        <ul class="clean-list">
+          <li><strong>Manual decay outran architects:</strong> Cloud estates changed weekly while Visio and spreadsheet matrices updated annually.</li>
+          <li><strong>Many-to-many traceability tax:</strong> Linking drivers, attributes, risks, services, mechanisms, and components by hand collapsed under its own maintenance weight.</li>
+          <li><strong>Missing executive time at the top:</strong> Without real executive input on risk appetite and business attributes, architects guessed, and the traceability chain lost authority at its root.</li>
+          <li><strong>Audit pull defeated risk engineering:</strong> Compliance checklists funded point tools immediately, while architectural leverage paid off years later.</li>
+          <li><strong>Unwired measurement loops:</strong> Targets were written in documents, never wired to live operational telemetry or independent testing.</li>
+          <li><strong>Split tooling:</strong> Architecture tools drew pictures, GRC tools stored questionnaires, and engineering ran production somewhere else entirely.</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>Would a rating approach help? Yes, on four separate axes</h3>
+        <p>
+          A single composite score would hurt more than it helps because it blends opposite signals. A primitive like the Business Attributes Profile has very high structural rigor (5) and low historical adoption (2), which averages to a misleading 3.5. Keeping four distinct 1 to 5 axes makes the strategic signal unmistakable:
+        </p>
+        <ul class="clean-list">
+          <li><strong>Rigor (Load-Bearing Weight, 1 to 5):</strong> Does removing this primitive break architectural reasoning? Separates true laws from diagram templates.</li>
+          <li><strong>Corroboration (External Support, 1 to 5):</strong> Do independent bodies of work (NIST, ISO, OECD, FAIR, Leveson STAMP/STPA, Object-Capability security, Zero Trust) confirm it?</li>
+          <li><strong>Adoption (20-Year Usage, 1 to 5):</strong> How consistently did typical enterprises sustain it from 2005 to 2025?</li>
+          <li><strong>AI Leverage (Machine-Age Value, 1 to 5):</strong> How hard does AI agent scale press on this primitive, and how much does AI lower the cost of sustaining it?</li>
+        </ul>
+        <div class="reveal-callout" style="margin-top:12px;">
+          <strong>Honest methodological boundary:</strong> Rigor and External Corroboration are backed by verifiable citations. 20-Year Adoption and AI-Era Leverage are structured practitioner estimates, not controlled industry surveys. Treat them as testable hypotheses for reviewers to challenge in Edit Mode.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: EXPLICIT SECURITY & MACHINE-SPEED ALIGNMENT -->
+  <section class="section" id="sec-direction">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">4 · Direction of the Practice</div>
+        <h2 class="section-title">Where Explicit Security and Cybersecurity at Machine Speed take these foundations</h2>
+        <p class="section-desc">
+          Synthesized from the Explicit Security brand and story sessions (December 2026), Outcomes to Evidence (O2E), and the working manuscript for <em>Cybersecurity at Machine Speed</em>.
+        </p>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:14px;">
+      <div class="info-card">
+        <h3>Explicit Security: Four working characteristics + Explicit Understanding</h3>
+        <p>
+          Explicitness is the practice of making intentions, assumptions, relationships, and expectations clear enough that people and machines can act on them, challenge them, and establish whether the intended results were achieved. Intent and Value Realization form the bookends; <strong>Explicit Understanding</strong> runs throughout so teams can spot when a shared assumption has gone stale even while every dashboard reads green.
+        </p>
+        <ul class="clean-list">
+          <li><strong>Explicit:</strong> What must we protect, which firm limits must hold throughout, and who can act within which bounds?</li>
+          <li><strong>Adaptive:</strong> When conditions change, what protections can safely adjust, how far, and under whose authority?</li>
+          <li><strong>Verifiable:</strong> What independent evidence (Trust Signals TS1 to TS4) supports the claim, and what missing fact would change the judgment?</li>
+          <li><strong>Proportionate:</strong> Grounded in OECD (1992) and NIST SP 800-12 Rev. 1: does the safeguard justify its cost, its friction on legitimate work, and the harm it could cause if it blocks or delays real people?</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>Cybersecurity at Machine Speed: Four operational moves</h3>
+        <p>
+          The governing question shifts from "Did we write a compliant design?" to "How do we govern and engineer cybersecurity when machines prepare, decide, and act faster than people can review, while people stay responsible for the consequences?"
+        </p>
+        <ul class="clean-list">
+          <li><strong>Destination gates act in seconds:</strong> Hard limits live where consequential actions take effect, never solely inside an agent prompt.</li>
+          <li><strong>Speed decides who decides:</strong> Narrowing access may run automatically inside pre-agreed bounds; widening access always waits for an authorized person or prior grant.</li>
+          <li><strong>Probabilistic reasoning feeds deterministic code:</strong> Models interpret messy prose for human verification and draft bounded checks, which graduate into near-zero-marginal-cost code once verified offline.</li>
+          <li><strong>Intention &#8594; Outcomes &#8594; Execution &#8594; Evidence &#8594; Value:</strong> Value is strictly human judgment counting benefits, costs, wrongful refusals, delays, omissions, and outsider harm, and it can reopen Intention.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3 Worked Grounding Cases -->
+    <div class="three-col">
+      <div class="case-card">
+        <span class="case-tag">Explicit Understanding Case · Flood Relief Lodging</span>
+        <h4>When a shared "confirmed" field hides a manual safety net</h4>
+        <p>Finance reads "confirmed" as budget approved; the hotel holds the room only until 8 p.m.; a coordinator always called when the evacuation bus ran late. Once an automated security hold replaces the coordinator, dashboards still show "confirmed" while families lose rooms. Architecture must surface hidden operational assumptions and measure whether families actually got keys.</p>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">Machine-Speed Manuscript Case · 4-Hour Recovery Bid</span>
+        <h4>When an agent promotes a target into a binding promise</h4>
+        <p>A bid-drafting agent copies a 4-hour recovery target into a buyer contract even though the last timed test took most of a day and excluded shared sign-in. Separately, a 3-hour database restore result is true yet unauthorized to share externally. Architecture must separate target intent, scoped test evidence, commitment authority, and disclosure authority.</p>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">ESA Studio Case · $250 Autonomous Refund Agent</span>
+        <h4>When design exposure ($9,000) hides live exposure ($108,000)</h4>
+        <p>The design assumes a $15,000 daily cap and 6-minute stop time ($9,000 exposure). In production, the cap is staging-only, API retries bypass the runtime cap, stop time is 72 minutes ($108,000 gross exposure), and the pilot exception expired. Traceability plus independent evidence turns a vague security argument into a crisp board decision.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: WHAT IS MISSING (THE 10 MACHINE-AGE GAPS) -->
+  <section class="section" id="sec-gaps">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">5 · What Is Missing From the 2005 &amp; 2016 Books</div>
+        <h2 class="section-title">Ten architectural gaps that must be built for an agentic enterprise</h2>
+        <p class="section-desc">
+          SABSA (2005) and TOGAF Risk and Security (2016) were written for human operators, deterministic software, and periodic reviews. Click any gap card to inspect details, edit its framing, or add reviewer challenges.
+        </p>
+      </div>
+    </div>
+
+    <div class="gap-grid" id="gaps-grid"></div>
+  </section>
+
+  <!-- Whisper-Quiet Provenance Footer -->
+  <footer class="foot">
+    <div style="max-width:74ch;">
+      <strong>Provenance &amp; Scope:</strong> Grounded in Sherwood, Clark &amp; Lynas, <em>Enterprise Security Architecture: A Business-Driven Approach</em> (2005, 597 pp., indexed locally), The Open Group, <em>Integrating Risk and Security within a TOGAF Enterprise Architecture</em> (2016, 43 pp.), Explicit Security brand &amp; thesis (2026), Outcomes to Evidence (O2E), and the working manuscript <em>Cybersecurity at Machine Speed</em>. Established standards citations are separated from practitioner estimates and working hypotheses.
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+      <button type="button" class="foot-link" id="foot-sources">Sources &amp; Corpus Check</button>
+      <button type="button" class="foot-link" id="foot-export">Export Review Packet</button>
+    </div>
+  </footer>
+</div>
+
+<!-- Level-2 Slide-Over Inspector Drawer -->
+<div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true">
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div>
+        <div class="eyebrow" id="drawer-kicker" style="margin-bottom:2px;">Inspector</div>
+        <h2 class="drawer-title" id="drawer-title">Detail</h2>
+      </div>
+      <button type="button" class="chip-btn" id="drawer-close">Close <span class="kbd">Esc</span></button>
+    </div>
+    <div id="drawer-content" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </aside>
+</div>
+
+<!-- Search Modal -->
+<div class="modal-backdrop" id="search-modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Search primitives, standards, and gaps">
+    <div class="modal-head">
+      <input type="search" id="search-input" class="field-input" placeholder="Search primitives, page citations, NIST/ISO/FAIR, Explicit Security, or gaps..." style="border:0;padding:4px 0;font-size:14px;outline:none;">
+      <button type="button" class="chip-btn" id="search-close">Esc</button>
+    </div>
+    <div class="modal-body" id="search-results" style="padding:0;"></div>
+  </div>
+</div>
+
+<!-- Export & Share Modal -->
+<div class="modal-backdrop" id="export-modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="export-title">
+    <div class="modal-head">
+      <h3 id="export-title" style="margin:0;font-size:16px;font-weight:700;">Export, Save &amp; Share for Review</h3>
+      <button type="button" class="chip-btn" id="export-close">Close</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+      <p style="margin:0;font-size:13.3px;color:var(--ink-2);">
+        Share your edited reference and reviewer notes with other agents (Claude, Codex, Gemini) or human reviewers. Saving Updated HTML bakes every text edit, rating change, and comment directly into a fresh self-contained file.
+      </p>
+      <div class="two-col">
+        <div class="detail-box">
+          <h4>1. Save Self-Contained HTML</h4>
+          <p style="margin-bottom:10px;">Downloads a standalone HTML file with all your current edits and reviewer notes embedded inside it.</p>
+          <button type="button" class="btn-primary" id="do-export-html" style="width:100%;justify-content:center;">Download Updated HTML</button>
+        </div>
+        <div class="detail-box">
+          <h4>2. Review Brief (Markdown)</h4>
+          <p style="margin-bottom:10px;">Clean structured Markdown of all ratings, edits, gaps, and open challenges ready to paste to an agent or colleague.</p>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn-secondary" id="do-copy-md" style="flex:1;justify-content:center;">Copy Markdown</button>
+            <button type="button" class="btn-secondary" id="do-download-md" style="flex:1;justify-content:center;">Download .md</button>
+          </div>
+        </div>
+      </div>
+      <div class="detail-box">
+        <h4>3. Structured JSON (Transfer or Merge Reviews)</h4>
+        <p style="margin-bottom:10px;">Export the raw JSON model to diff across reviewers or import another reviewer's JSON packet.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="chip-btn accent-chip" id="do-download-json">Download State JSON</button>
+          <label class="chip-btn" style="cursor:pointer;">
+            Import Review JSON
+            <input type="file" id="do-import-json" accept="application/json" style="display:none;">
+          </label>
+          <button type="button" class="chip-btn" id="do-print">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Custom Item Modal -->
+<div class="modal-backdrop" id="add-modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <div class="modal-head">
+      <h3 id="add-title" style="margin:0;font-size:16px;font-weight:700;">Propose a New Primitive or Machine-Age Gap</h3>
+      <button type="button" class="chip-btn" id="add-close">Close</button>
+    </div>
+    <div class="modal-body">
+      <form id="add-form" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="comment-row">
+          <label style="font-size:12px;font-weight:650;">Type
+            <select id="new-kind" class="field-select" style="margin-top:4px;">
+              <option value="gap">Machine-Age Gap (Missing from Books)</option>
+              <option value="primitive">Book Primitive (SABSA / TOGAF)</option>
+            </select>
+          </label>
+          <label style="font-size:12px;font-weight:650;">Proposed By
+            <input type="text" id="new-author" class="field-input" value="Jesse Pike" style="margin-top:4px;">
+          </label>
+        </div>
+        <label style="font-size:12px;font-weight:650;">Name
+          <input type="text" id="new-name" class="field-input" required placeholder="e.g., Cryptographic Receipt of Consequential Action" style="margin-top:4px;">
+        </label>
+        <label style="font-size:12px;font-weight:650;">Summary / Why it matters
+          <textarea id="new-summary" class="field-textarea" required placeholder="Plain-language explanation of what this governs and why it is load-bearing."></textarea>
+        </label>
+        <label style="font-size:12px;font-weight:650;">External Support or Source Citation
+          <input type="text" id="new-citation" class="field-input" placeholder="e.g., NIST SP 800-160 / Machine-Age Operating Model Foundations" style="margin-top:4px;">
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" class="btn-secondary" id="add-cancel">Cancel</button>
+          <button type="submit" class="btn-primary">Add to Artifact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Embedded Canonical State (re-serialized cleanly on Save Updated HTML) -->
+<script id="esa-state-data" type="application/json">
+{
+  "version": "1.0",
+  "updated": "2026-12-27",
+  "author": "Jesse Pike",
+  "primitives": [
+    {
+      "id": "p01",
+      "short": "Business Attributes",
+      "name": "Business Drivers & Business Attributes Profile",
+      "origin": "Both",
+      "layer": "Contextual -> Conceptual",
+      "status": "load_bearing",
+      "epistemic": "Established + High Synthesis",
+      "citation": "SABSA 2005 Ch. 6 & Table 6-2 (pp. 81-98, ~85 attributes in 7 groups with Hard/Soft metrics); TOGAF R&S 2016 Sec. 5.1.1 & 5.10 (pp. 12, 27-30).",
+      "summary": "Translates executive business drivers into a normalized vocabulary of measurable security attributes (available, accountable, auditable, non-repudiated, user-friendly) each carrying a metric and target.",
+      "execSummary": "Turns vague leadership goals into plain, measurable requirements so security investments tie directly to what the business depends on.",
+      "whyLoadBearing": "Without a normalized intent layer between business goals and technical controls, security degenerates into bottom-up tool buying with no way to compute whether protection is sufficient or proportionate.",
+      "corroboration": "OECD 1992 (mission & proportionality); NIST SP 800-12 Rev. 1 Sec. 2.1 (mission alignment); NIST SP 800-160 Vol. 1 (stakeholder protection needs); COBIT 2019 Goals Cascade; ISO/IEC 25010 quality models.",
+      "adoptionWhy": "Rarely sustained outside specialist consulting workshops. Drafting and maintaining 85 attribute definitions, metrics, and targets by hand took months of executive time that organizations almost never granted.",
+      "aiEraValue": "Foundational for Explicit Security. LLMs can draft candidate attribute profiles from strategy docs and incidents in minutes for executives to correct, while agents need explicit machine-readable intent and proportionality constraints before acting.",
+      "operatingModelLink": "Maps to Intent, Purpose, and the Explicit + Proportionate characteristics in Explicit Security and Machine-Age Operating Model foundations.",
+      "ratings": { "rigor": 5, "corroboration": 5, "adoption": 2, "aiLeverage": 5 },
+      "comments": []
+    },
+    {
+      "id": "p02",
+      "short": "Two-Way Traceability",
+      "name": "Two-Way Traceability (Completeness & Justification)",
+      "origin": "SABSA 2005",
+      "layer": "Cross-Layer Spine",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "SABSA 2005 Ch. 1 & Ch. 6 (pp. 11, 87-89, 95, 494): forward traceability proves completeness; backward traceability proves business justification.",
+      "summary": "Every security control must trace upward to a business requirement (justification), and every business requirement must trace downward to implemented controls and tests (completeness).",
+      "execSummary": "Answers two board questions immediately: why are we paying for this control, and what actually protects this critical business promise?",
+      "whyLoadBearing": "It is the structural spine of enterprise architecture. Without two-way links, orphan spend ($240k unused appliances) survives indefinitely while critical business promises go unprotected.",
+      "corroboration": "ISO/IEC/IEEE 15288 systems engineering traceability; NIST SP 800-160 Vol. 1; INCOSE Systems Engineering Handbook; DO-178C/safety-critical assurance cases; O2E Outcomes-to-Evidence chain.",
+      "adoptionWhy": "Collapsed in spreadsheets and Visio. The links are many-to-many and rot the week after an architecture review ends because nothing connects the spreadsheet to live infrastructure changes.",
+      "aiEraValue": "A dormant goldmine unlocked by live graphs and AI intake. Agents can parse Terraform, IAM, and MCP manifests to propose links continuously while humans adjudicate, turning traceability from annual paperwork into live impact analysis.",
+      "operatingModelLink": "Directly powers Explicit Understanding (tracing which claim breaks when a shared dependency changes) and O2E CP-003 Dependencies.",
+      "ratings": { "rigor": 5, "corroboration": 5, "adoption": 1, "aiLeverage": 5 },
+      "comments": []
+    },
+    {
+      "id": "p03",
+      "short": "Risk Model & Appetite",
+      "name": "Business Risk Model, Threat/Impact Analysis & Risk Appetite",
+      "origin": "Both",
+      "layer": "Contextual -> Conceptual",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "SABSA 2005 Table 9-8 (pp. 205-220) & Risk Management (pp. 464-477); TOGAF R&S 2016 Sec. 5.1.3 Risk Appetite & Sec. 5.3.4 Risk Register (pp. 12-19, 27).",
+      "summary": "Connects business drivers and attributes to threats, vulnerabilities, impacts, inherent versus residual risk, named owners, and an executive-approved risk appetite boundary.",
+      "execSummary": "Sets a clear dollar and harm ceiling approved by leadership so teams know what requires immediate stopping versus measured trade-offs.",
+      "whyLoadBearing": "Without an explicit risk appetite boundary, 'secure enough' cannot be computed. Controls either block valuable work needlessly or silently leave the enterprise exposed far beyond what leadership would authorize.",
+      "corroboration": "ISO 31000; NIST SP 800-30 Rev. 1; Open FAIR (quantitative loss exposure); COSO ERM; NIST AI RMF 1.0 (Measure & Manage).",
+      "adoptionWhy": "Risk registers were widely adopted (3/5) because auditors required them, but qualitative Red/Amber/Green heat maps detached from risk appetite, financial exposure, and live control efficacy weakened their real decision value.",
+      "aiEraValue": "Essential for machine speed. Autonomous agents amplify blast radius per minute; pairing quantitative risk appetite ($15k daily cap) with live exposure arithmetic turns abstract risk into hard operating guardrails.",
+      "operatingModelLink": "Anchors Decision Readiness, Proportionality, and the executive accountability boundary in Explicit Security.",
+      "ratings": { "rigor": 5, "corroboration": 5, "adoption": 3, "aiLeverage": 5 },
+      "comments": []
+    },
+    {
+      "id": "p04",
+      "short": "Trust & Entity Model",
+      "name": "Security Entity Model & Conditional Non-Transitive Trust",
+      "origin": "Both",
+      "layer": "Logical -> Physical",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "SABSA 2005 Ch. 10 Entity Model, Table 10-1 Registration Strength & Trust Rules (pp. 254-267); TOGAF R&S 2016 Sec. 5.3.3 Trust Framework (technology conveys trust, never creates it).",
+      "summary": "Defines unique naming, registration strength, and formal trust relationships: trust is one-way, non-transitive by default, conditional on scope, and merely conveyed (never created) by technology.",
+      "execSummary": "Makes explicit who is allowed to act, why they are trusted, and ensures trusting Partner A never silently grants authority to Partner B.",
+      "whyLoadBearing": "Every identity, credential, API call, and delegated action rests on trust assumptions. Treating trust as transitive or implicit is the root cause of lateral movement and confused-deputy failures.",
+      "corroboration": "NIST SP 800-207 (Zero Trust Architecture); NIST SP 800-63 (Identity Assurance); Saltzer & Schroeder (1975); Object-Capability security; NIST Agent Identity Design Tenets.",
+      "adoptionWhy": "Largely ignored as a formal architectural model (2/5) until Zero Trust popularized slices of it. Most organizations relied on flat network trust and coarse RBAC rather than explicit conditional trust chains.",
+      "aiEraValue": "Arguably the single highest-value carry-forward primitive for agentic AI. Multi-agent delegation, MCP tool chains, and 'Verify, then trust' directly stress non-transitive, scoped, revocable trust.",
+      "operatingModelLink": "Core of Party & Identity, Authority & Boundary, and 'Verify, then trust' across Explicit Security and Machine-Age Operating Model.",
+      "ratings": { "rigor": 5, "corroboration": 5, "adoption": 2, "aiLeverage": 5 },
+      "comments": []
+    },
+    {
+      "id": "p05",
+      "short": "Security Domains",
+      "name": "Security Domain Model & Policy Authorities",
+      "origin": "Both",
+      "layer": "Contextual -> Logical",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "SABSA 2005 Ch. 3 & Ch. 10 (pp. 37-38, 120, 266-268): Policy Authorities, super/sub-domain inheritance (policy only tightens downward), logical overlays, and secure interaction rules.",
+      "summary": "Groups entities and assets under a single Policy Authority with explicit boundaries, hierarchical policy tightening, and defined interaction rules for every crossing between domains.",
+      "execSummary": "Draws clear jurisdiction lines showing who owns the rules in each zone and what checks must happen whenever work or data crosses a boundary.",
+      "whyLoadBearing": "A boundary without a named Policy Authority and explicit crossing rules is just a decorative box on a slide. Domains establish where authority starts, ends, and hands off.",
+      "corroboration": "NIST SP 800-207 (Policy Decision & Enforcement Points); ISO/IEC 27001 scope & governance; AWS/Cloud landing-zone SCPs & organization units; Micro-segmentation architectures.",
+      "adoptionWhy": "Moderately adopted in network and cloud account zoning (3/5), but logical policy authorities and inter-domain security associations were rarely modeled formally across SaaS, partners, and business units.",
+      "aiEraValue": "Critical for governing agent workspaces, RAG knowledge bases, and tool-invocation boundaries. Enforcing policy tightening downward prevents sub-agents from escalating beyond their parent's authority.",
+      "operatingModelLink": "Maps directly to Authority & Boundary, Destination Gates, and firm limits vs. adjustable settings in Explicit Security.",
+      "ratings": { "rigor": 5, "corroboration": 5, "adoption": 3, "aiLeverage": 5 },
+      "comments": []
+    },
+    {
+      "id": "p06",
+      "short": "Service / Mechanism Split",
+      "name": "Separation of Services, Mechanisms & Components",
+      "origin": "Both",
+      "layer": "Logical -> Physical -> Component",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "SABSA 2005 Table 11-2 Logical Security Services (pp. 295-297) vs. Physical Mechanisms (Ch. 12) vs. Component Tools (Ch. 13); TOGAF R&S 2016 Sec. 5.4 Security Services Catalog & ABBs/SBBs (pp. 14-15, 25).",
+      "summary": "Separates what security capability is needed (logical service / ABB) from how it works technically (mechanism) and which vendor product currently implements it (component / SBB).",
+      "execSummary": "Keeps requirements independent of vendors so leadership can swap tools, retire redundant products, or adopt AI safely without rewriting security strategy.",
+      "whyLoadBearing": "Prevents vendor lock-in and capability blindness. When organizations skip the logical service layer, they accumulate overlapping products while still missing essential protections.",
+      "corroboration": "TOGAF Architecture Building Blocks (ABBs) vs. Solution Building Blocks (SBBs); NIST SP 800-53 control abstractions vs. implementations; Clean Architecture / Dependency Inversion.",
+      "adoptionWhy": "Under-used in practice (2/5). Procurement cycles jumped straight from an audit finding or breach headline to vendor RFPs, skipping the logical service catalog almost entirely.",
+      "aiEraValue": "Very high leverage (4/5). Directly enforces Machine-Age Operating Model Commitment #6 ('Define needs before products') and lets teams swap probabilistic LLM checks for deterministic code components without losing traceability.",
+      "operatingModelLink": "Directly matches Commitment 6 (Define needs before products) and separates enduring duties from current methods (Explicit Security).",
+      "ratings": { "rigor": 5, "corroboration": 5, "adoption": 2, "aiLeverage": 4 },
+      "comments": []
+    },
+    {
+      "id": "p07",
+      "short": "Multi-Tiered Controls",
+      "name": "Multi-Tiered Control Strategy (Prevent to Assure)",
+      "origin": "SABSA 2005",
+      "layer": "Conceptual -> Logical",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "SABSA 2005 Ch. 9 Multi-Tiered Control Strategy (pp. 221-222) and Control Types acting on threat, vulnerability, or impact (p. 466): Prevent, Contain, Detect & Notify, Collect & Track, Recover, Assure.",
+      "summary": "Requires defense across six distinct tiers for consequential risks rather than relying on a single preventive wall: prevent, contain, detect and notify, collect and track, recover, and assure.",
+      "execSummary": "Ensures that when a prevention control inevitably fails or gets bypassed, containment, detection, and recovery still limit the damage.",
+      "whyLoadBearing": "Single-tier prevention always fails eventually. Testing whether each critical risk has verified coverage across prevention, containment, detection, and recovery prevents catastrophic blind spots.",
+      "corroboration": "NIST CSF 2.0 (Govern, Identify, Protect, Detect, Respond, Recover); NIST SP 800-160 Vol. 2 (Cyber-Resilient Engineering); MITRE ATT&CK Defend; Bow-tie risk analysis.",
+      "adoptionWhy": "Widely adopted conceptually (4/5) via defense-in-depth and NIST CSF, though enterprises rarely verified per-risk tier completeness or checked whether containment actually worked in production.",
+      "aiEraValue": "High leverage (4/5). Because LLM guardrails are probabilistic and bypassable, deterministic containment (caps, circuit breakers), rapid detection, and safe rollback/remedy become mandatory.",
+      "operatingModelLink": "Aligns with Machine-Age Operating Model Commitment 5 (Limit disruption and restore trustworthy condition; remedy separate from data restore).",
+      "ratings": { "rigor": 4, "corroboration": 5, "adoption": 4, "aiLeverage": 4 },
+      "comments": []
+    },
+    {
+      "id": "p08",
+      "short": "Control Loops & P > D + R",
+      "name": "Systems Control Loops, Lifetimes & Time-Based Security",
+      "origin": "SABSA 2005",
+      "layer": "Conceptual -> Operational",
+      "status": "load_bearing",
+      "epistemic": "Established + High Synthesis",
+      "citation": "SABSA 2005 Ch. 5 Systems Engineering Control Loops & AND/OR Dependency Trees (pp. 55-76), Time-Based Security P > D + R (pp. 214, 363), Security Lifetimes & Deadlines (pp. 275-283).",
+      "summary": "Models security as closed feedback loops (control, measurement, decision sub-systems around a set point), AND/OR failure dependencies, explicit lifetimes, and the inequality Protection time > Detection + Response time.",
+      "execSummary": "Measures whether your team can detect and stop a runaway failure faster than the damage can outrun your risk limit.",
+      "whyLoadBearing": "Introduces time, capacity, and system dynamics into architecture. Static checklists cannot catch an expiring certificate, a shared single point of failure, or a 72-minute stop time against a 10-minute blast-radius budget.",
+      "corroboration": "Nancy Leveson STAMP/STPA (control-theoretic safety); Winn Schwartau Time-Based Security; SRE error budgets and MTTR; NIST SP 800-137 (ISCM); Fault Tree Analysis (AND/OR gates).",
+      "adoptionWhy": "Almost completely neglected in enterprise security architecture (1/5). Architects drew static box-and-line diagrams and left timing, lifetimes, and feedback loops out of the design.",
+      "aiEraValue": "Massive leverage (5/5). At machine speed, P > D + R and explicit control loops govern blast radius ($250 x 6/min x 72 min = $108k), short-lived credentials, and speed-tiered governance.",
+      "operatingModelLink": "Directly anticipates 'Speed decides who decides', Adaptive controls, and hidden shared-dependency failures in Machine-Age Operating Model and O2E.",
+      "ratings": { "rigor": 5, "corroboration": 5, "adoption": 1, "aiLeverage": 5 },
+      "comments": []
+    },
+    {
+      "id": "p09",
+      "short": "Policy Hierarchy",
+      "name": "Policy Hierarchy ('Policy Says What, Never How')",
+      "origin": "Both",
+      "layer": "Contextual -> Component",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "SABSA 2005 Ch. 14 Fig. 14-1 Policy Hierarchy (pp. 411-412; policy says what, never how, p. 293); TOGAF R&S 2016 Sec. 5.1.2 Principles & Sec. 5.3.2 Security Policy Architecture.",
+      "summary": "Separates enduring risk and security policies (what must hold) from operational rules and procedures (physical layer) and technical standards (component layer), anchored to legal and regulatory obligations.",
+      "execSummary": "Keeps stable leadership rules separate from rapidly changing technical settings so policies do not break every time a tool or model upgrades.",
+      "whyLoadBearing": "Prevents organizations from hard-coding yesterday's technical implementation into board-level policy, while giving engineers clear authority to adapt methods as long as policy invariants hold.",
+      "corroboration": "ISO/IEC 27001; NIST CSF Govern; COBIT 2019; Policy-as-Code (OPA Rego, AWS Cedar) separating declarative policy from runtime code.",
+      "adoptionWhy": "Widely adopted on paper (4/5), but policies stayed trapped in annual PDF binders disconnected from rules engines, code, and actual operational decisions.",
+      "aiEraValue": "Strong leverage (4/5) once compiled into Policy-as-Code and paired with Explicit Security's distinction between firm limits that hold throughout and adjustable operational protections.",
+      "operatingModelLink": "Maps to Policy (building block #6) and 'firm limits vs. adjustable protections' (Explicit Security).",
+      "ratings": { "rigor": 4, "corroboration": 5, "adoption": 4, "aiLeverage": 4 },
+      "comments": []
+    },
+    {
+      "id": "p10",
+      "short": "Privilege & Credentials",
+      "name": "Roles, Privilege Profiles, Custodianship & Short-Lived Tickets",
+      "origin": "SABSA 2005",
+      "layer": "Logical -> Physical",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "SABSA 2005 Ch. 11-12 (pp. 293, 320-323, 431): explicit separation of Owner, User, and Custodian; privilege profiles; credentials; short-lived tickets; delegated registration (p. 265).",
+      "summary": "Separates accountability (Owner), operational use (User), and technical administration (Custodian), enforcing least privilege through scoped privilege profiles and time-bounded tickets.",
+      "execSummary": "Ensures the person who operates or builds a system cannot silently approve their own access or grant themselves higher authority.",
+      "whyLoadBearing": "Separation of owner, user, and custodian is the foundation of segregation of duties. Short-lived tickets constrain exposure when any credential leaks.",
+      "corroboration": "NIST SP 800-53 AC-5/AC-6 (Separation of Duties & Least Privilege); OAuth 2.0 / OIDC short-lived tokens; SPIFFE/SPIRE workload identity; Zero Standing Privileges (ZSP).",
+      "adoptionWhy": "Moderately adopted for human IAM (3/5), but standing admin privileges, long-lived API keys, and blurred owner/custodian roles persisted across cloud and service accounts.",
+      "aiEraValue": "Essential (5/5) for AI agents, though it must be extended to capture task-scoped, spend-bounded, revocable authority envelopes and non-human delegation chains.",
+      "operatingModelLink": "Directly supports Authority & Boundary and non-self-approving human oversight in Machine-Age Operating Model and ESA Studio.",
+      "ratings": { "rigor": 4, "corroboration": 5, "adoption": 3, "aiLeverage": 5 },
+      "comments": []
+    },
+    {
+      "id": "p11",
+      "short": "Info Classification & Quality",
+      "name": "Information Model, System Classification & Data Quality Ownership",
+      "origin": "Both",
+      "layer": "Logical -> Data",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "SABSA 2005 static vs. dynamic information (p. 291) & system classification (pp. 416-420); TOGAF R&S 2016 Sec. 5.4.2 Asset Classification & Sec. 5.4.3 Data Quality Ownership.",
+      "summary": "Names the actual information assets and systems being protected, distinguishes data at rest from dynamic flows, assigns classification labels, and requires a named Data Quality Owner per dataset.",
+      "execSummary": "Clarifies what data actually matters, who owns its accuracy, and which systems may see or share it before automation scales.",
+      "whyLoadBearing": "Controls without named assets and data-quality owners protect nothing concrete. Bad or poisoned data flowing into decisions causes failure even when confidentiality holds.",
+      "corroboration": "ISO/IEC 27001 A.5.12; NIST SP 800-60 / FIPS 199; GDPR / EU AI Act data governance; Data Mesh ownership & lineage.",
+      "adoptionWhy": "Labeling policies were common (3/5), but living data inventories, dynamic flow mapping, and accountable data-quality owners rarely survived outside regulated finance.",
+      "aiEraValue": "High leverage (4/5). RAG corpora, enterprise knowledge bases, and training/evaluation datasets turn data quality and disclosure boundaries into direct agentic attack and reliability surfaces.",
+      "operatingModelLink": "Connects to Resource & Dependency (building block #3) and disclosure authority in the 4-hour recovery bid case.",
+      "ratings": { "rigor": 4, "corroboration": 5, "adoption": 3, "aiLeverage": 4 },
+      "comments": []
+    },
+    {
+      "id": "p12",
+      "short": "Baseline, Target & Transition",
+      "name": "Baseline, Target & Transition Architecture (Gap-Driven Change)",
+      "origin": "TOGAF 2016",
+      "layer": "Lifecycle / ADM Phases B-F",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "TOGAF R&S 2016 Sec. 5.3-5.6 (pp. 25-27): Baseline Security Architecture, verifying efficacy of existing services before reuse, Target Architecture, and Transition Architectures with rollback paths.",
+      "summary": "Explicitly models where the enterprise is today (Baseline), where it needs to go (Target), the verified gaps between them, and safe reversible Transition states along the way.",
+      "execSummary": "Stops teams from designing idealized target slides while ignoring broken legacy reality, and ensures every migration step has a safe way back.",
+      "whyLoadBearing": "Real enterprises never start from a blank sheet. Computing the gap between verified baseline efficacy and target requirements is how capital allocation and migration risk are managed.",
+      "corroboration": "TOGAF ADM; Wardley Mapping / evolutionary architecture; SRE progressive delivery & rollback engineering; Jesse's California-to-New-York road trip planning rule.",
+      "adoptionWhy": "Used in big enterprise transformations (3/5), but often degraded into shelfware target-state slide decks because Baseline efficacy was assumed rather than measured.",
+      "aiEraValue": "High leverage (4/5) when inverted from 3-year rigid plans into Jesse's road-trip planning rule: crisp destination, detailed next leg, tentative later stops, and continuous course correction as evidence arrives.",
+      "operatingModelLink": "Matches 'How an organization finds its own route' (Explicit Security) and TOGAF Requirements Management feedback.",
+      "ratings": { "rigor": 4, "corroboration": 4, "adoption": 3, "aiLeverage": 4 },
+      "comments": []
+    },
+    {
+      "id": "p13",
+      "short": "Assurance & Measure",
+      "name": "Assurance, Inspection & Manage/Measure Closure",
+      "origin": "Both",
+      "layer": "Operational -> Governance",
+      "status": "load_bearing",
+      "epistemic": "Established Consensus",
+      "citation": "SABSA 2005 Ch. 6 & Ch. 16 (pp. 79-101, 485-509: assurance means every attribute meets its target, shown by inspection); TOGAF R&S 2016 Sec. 5.8 Implementation Governance & 5.9 Change Management.",
+      "summary": "Closes the architecture lifecycle by inspecting whether implemented controls actually achieve each Business Attribute target in operation and triggering change when drift occurs.",
+      "execSummary": "Moves security from 'we designed it well' to 'independent testing proves it still works in production today.'",
+      "whyLoadBearing": "An architecture without operational verification is only a hypothesis. Closing the Manage & Measure phase is the only way to prove value and catch silent drift.",
+      "corroboration": "NIST SP 800-137 (Continuous Monitoring); ISO 27001 Clause 9-10; SOC 2 Type II; Chaos Engineering; O2E Trust Signals (TS1-TS4).",
+      "adoptionWhy": "Weakly executed (2/5). Organizations ran annual point-in-time compliance audits and penetration tests, but almost never closed the loop back to architectural targets or attribute performance.",
+      "aiEraValue": "Top-tier leverage (5/5), though 2005 inspection assumptions must be upgraded with automated independent telemetry, collector signatures, evidence expiry, and non-self-certifying checks.",
+      "operatingModelLink": "Directly becomes Verifiable (Explicit Security), Evidence (Machine-Age Operating Model #10), and O2E Trust Signals TS1 to TS4.",
+      "ratings": { "rigor": 5, "corroboration": 5, "adoption": 2, "aiLeverage": 5 },
+      "comments": []
+    },
+    {
+      "id": "p14",
+      "short": "Static 6x6 Matrix",
+      "name": "The 6x6 SABSA Matrix as a Manual Deliverable",
+      "origin": "SABSA 2005",
+      "layer": "Representation / View",
+      "status": "invert",
+      "epistemic": "Practitioner Synthesis",
+      "citation": "SABSA 2005 Ch. 3 Table 3-3 (pp. 42, 115, 170-189): 6 architectural layers (Contextual to Operational) x 6 Zachman interrogatives (What, Why, How, Who, Where, When).",
+      "summary": "A 36-cell completeness taxonomy derived from Zachman. Useful as a mental checklist and generated projection, harmful when treated as 36 separate documents teams must fill out by hand.",
+      "execSummary": "Keep the six questions as a completeness lens, but stop forcing teams to fill out a 36-cell spreadsheet by hand.",
+      "whyLoadBearing": "Not load-bearing as an artifact. The underlying typed graph of relationships is load-bearing; the 6x6 grid is merely one generated view over that graph.",
+      "corroboration": "Zachman Framework (1987); ArchiMate viewpoints (ISO/IEC/IEEE 42010 separates the underlying model from stakeholder views).",
+      "adoptionWhy": "Widely taught in certification courses yet rarely completed in real enterprises (2/5). Filling 36 cells created massive document bloat and earned SABSA a reputation for academic bureaucracy.",
+      "aiEraValue": "Invert rather than discard (2/5 as manual deliverable). Generate role-specific views (Executive brief, Architect map, Matrix coverage check) automatically from one living graph.",
+      "operatingModelLink": "Aligns with Attention-First UI/UX (role apertures over one canonical truth) and ESA Studio's generated views.",
+      "ratings": { "rigor": 2, "corroboration": 4, "adoption": 2, "aiLeverage": 2 },
+      "comments": []
+    },
+    {
+      "id": "p15",
+      "short": "Linear ADM Gates",
+      "name": "Sequential Waterfall ADM Phases & Heavy Review Boards",
+      "origin": "TOGAF 2016",
+      "layer": "Governance Cadence",
+      "status": "invert",
+      "epistemic": "Practitioner Synthesis",
+      "citation": "TOGAF R&S 2016 Sec. 5.1-5.10 (pp. 12-30): mapping security deliverables phase-by-phase across Preliminary through Phase H and Architecture Review Boards.",
+      "summary": "Embedding security inside Requirements Management (Sec. 5.10) is load-bearing, but running heavyweight sequential ADM phases and monthly Architecture Review Boards breaks under continuous delivery and AI speed.",
+      "execSummary": "Keep continuous requirements management, but replace slow monthly approval boards with automated change-time checks and fast human escalation only for consequential exceptions.",
+      "whyLoadBearing": "Requirements Management as a continuous center is load-bearing; slow sequential stage gates are replaceable governance mechanics from a slower IT era.",
+      "corroboration": "DevSecOps / Continuous Delivery; Agile Architecture (SAFe/Lean); Policy-as-Code admission controllers; Machine-Age Operating Model Speed-Tiered Governance.",
+      "adoptionWhy": "Attempted in large enterprises (3/5) and widely resented. Engineering teams routed around slow Architecture Review Boards, leaving architects sidelined from real production changes.",
+      "aiEraValue": "Must be inverted (1/5 as monthly boards). Keep Requirements Management at the center, then embed continuous conformance checks at design, CI/CD, and runtime boundaries.",
+      "operatingModelLink": "Replaced by Speed Decides Who Decides and Continuous Assurance in Machine-Age Operating Model and Explicit Security.",
+      "ratings": { "rigor": 2, "corroboration": 3, "adoption": 3, "aiLeverage": 1 },
+      "comments": []
+    }
+  ],
+  "gaps": [
+    {
+      "id": "g01",
+      "name": "Non-Human Principals, Config-as-Identity & Delegated Authority Envelopes",
+      "severity": "Critical",
+      "epistemic": "Working Model + Emerging Standards",
+      "then": "2005/2016 assumed stable human users, static service accounts, and role-based access profiles assigned once and reviewed yearly.",
+      "now": "An AI agent's effective identity changes whenever its model version, system prompt, memory, or toolset changes. Authority must travel as a narrow, task-scoped, spend/rate-bounded, rapidly revocable envelope linked to a named human grantor.",
+      "solution": "Model Agent Principals with versioned configuration hashes, explicit Delegation Chains, non-transitive authority bounds, and automatic expiry.",
+      "anchors": "Machine-Age Operating Model (#2 Party & Identity, #7 Authority); NIST Agent Identity Design Tenets; OWASP LLM06:2025 (Excessive Agency); ESA Studio Authority Check.",
+      "comments": []
+    },
+    {
+      "id": "g02",
+      "name": "Context Windows & Retrieval Channels as Untrusted Execution Boundaries",
+      "severity": "Critical",
+      "epistemic": "Established Threat + Active Engineering",
+      "then": "2005/2016 assumed clean separation between code (instructions) and data, protected at network, OS, and application perimeters.",
+      "now": "In LLM agents, retrieved documents, emails, web pages, and tool outputs enter the same context window as instructions. Indirect prompt injection can steer an agent that holds money-moving or access-granting tools.",
+      "solution": "Treat every RAG store, MCP server, and context window ingress as a formal Security Domain Boundary with provenance tagging, instruction/data separation, and destination-side action gating.",
+      "anchors": "MITRE ATLAS; OWASP LLM01 / Agentic Top 10; CSA MAESTRO; ESA Studio Rule 5 (Unguarded Retrieval Boundary).",
+      "comments": []
+    },
+    {
+      "id": "g03",
+      "name": "Interpretation as a First-Class Architectural Primitive",
+      "severity": "Critical",
+      "epistemic": "Working Hypothesis (Machine-Age Operating Model)",
+      "then": "2005/2016 treated data and evidence as crisp structured facts or human-signed audit artifacts, never distinguishing raw fact from probabilistic model reading.",
+      "now": "Models constantly read messy prose (tickets, contracts, logs, policies) and produce plausible interpretations that can quietly resolve business ambiguities no human authorized.",
+      "solution": "Elevate Interpretation as a distinct object keeping source refs, version, producer, and disproving check. Rule: a verified interpretation may trigger a pre-agreed narrowing of access, but may NEVER widen access, settle entitlement, or prove itself.",
+      "anchors": "Machine-Age Operating Model Foundations Primitive #12 (Interpretation); Explicit Security (Explicit Understanding).",
+      "comments": []
+    },
+    {
+      "id": "g04",
+      "name": "Omissions, Wrongful Refusal & Outsider Harm",
+      "severity": "High",
+      "epistemic": "Working Model + Policy Grounded",
+      "then": "Traditional security architecture counted attacks prevented and confidentiality preserved, rarely modeling missing work or harm caused by security controls themselves.",
+      "now": "Automated controls operating at machine speed can deny legitimate care, stall disaster lodging, or drop required checks silently, harming people who never consented to take that risk.",
+      "solution": "Track Actions AND Omissions (Primitive #9), measure wrongful refusal and delay alongside leakage, and reconcile actual outcomes against original requests from the perspective of people affected.",
+      "anchors": "Machine-Age Operating Model Foundations Primitive #9 & Commitment 1; Explicit Security (Proportionate, Flood Relief case); OECD 1992.",
+      "comments": []
+    },
+    {
+      "id": "g05",
+      "name": "Speed-Tiered Authority & Destination Enforcement Gates",
+      "severity": "Critical",
+      "epistemic": "Working Model (Machine-Age Operating Model)",
+      "then": "Governance ran on project review cycles and human approval queues; controls often sat inside the requesting application.",
+      "now": "When agents execute hundreds of actions before a supervisor reviews the first shift, human-in-the-loop queues either collapse into rubber-stamping or paralyze operations. Prompt instructions are not enforcement.",
+      "solution": "Place hard deterministic limits at the destination (payment ledger, IAM target, gateway). Govern by speed tier: seconds (pre-authorized caps), minutes (pause + on-call), hours (business + legal + risk), days (executive appetite). Narrowing may be automatic; widening waits for a person.",
+      "anchors": "Machine-Age Operating Model Four Moves & Speed Decides Who Decides; ESA Studio Gateway & Policy Exports (Rego/Cedar).",
+      "comments": []
+    },
+    {
+      "id": "g06",
+      "name": "Probabilistic Reasoning vs. Deterministic Enforcement Split",
+      "severity": "High",
+      "epistemic": "Working Model + Systems Engineering",
+      "then": "2005/2016 assumed software components behaved deterministically according to specifications.",
+      "now": "AI systems are stochastic. Relying on an LLM to enforce a hard financial or legal boundary guarantees eventual bypass; refusing to use LLMs at all leaves teams drowning in unstructured complexity.",
+      "solution": "Architecturally partition the stack: use models to surface ambiguity, interpret prose, and draft checks; verify those checks offline and promote them into deterministic, near-zero-marginal-cost enforcement code.",
+      "anchors": "Machine-Age Operating Model Move 2 & Move 4; Explicit Security (Firm limits vs. adjustable protections).",
+      "comments": []
+    },
+    {
+      "id": "g07",
+      "name": "Independent Evidence Provenance, Trust Signals (TS1-TS4) & Decay",
+      "severity": "Critical",
+      "epistemic": "Working Model + Standards Grounded",
+      "then": "2005 assumed human auditors inspected artifacts periodically; evidence had no machine-checked independence grade, cryptographic signature, or automatic expiry.",
+      "now": "In an agentic estate, an agent can self-certify its own controls, and a silent shared-dependency change invalidates last month's green test overnight.",
+      "solution": "Grade every evidence claim on the O2E Trust Signals ladder (TS1 self-reported to TS4 independently tested), sign collector payloads, forbid agent self-certification, track freshness/expiry, and auto-reopen decisions when supporting evidence decays.",
+      "anchors": "O2E Trust Signals (TS1-TS4); Machine-Age Operating Model Commitment 3; NIST SP 800-137; ESA Studio v4.1 Evidence & Audit Chain.",
+      "comments": []
+    },
+    {
+      "id": "g08",
+      "name": "Explicit Understanding & Stale-Assumption Detection",
+      "severity": "High",
+      "epistemic": "Working Hypothesis (Explicit Security)",
+      "then": "2005/2016 documented intended architecture but had no mechanism to capture tacit operational assumptions or detect when reality drifted while status fields still read green.",
+      "now": "Automating a workflow removes the human coordinator who quietly compensated for ambiguous fields (such as 'confirmed' hotel rooms). A shared model spreads a mistaken assumption as fast as a sound one.",
+      "solution": "Link every high-consequence claim to its underlying assumptions, the missing fact that would change the decision, and an independent rehearsal or check that fires when shared dependencies change.",
+      "anchors": "Explicit Security (Explicit Understanding); O2E CP-003 Dependencies.",
+      "comments": []
+    },
+    {
+      "id": "g09",
+      "name": "CFO-Grade Value Realization, Counter-Metrics & Proportionality Economics",
+      "severity": "High",
+      "epistemic": "Working Model + Economic Rigor",
+      "then": "SABSA named business value in prose but lacked an economic model separating Outputs, Results, Outcomes, and Value Realization, or counting governance overhead and control friction.",
+      "now": "AI initiatives promise rapid savings while silently adding governance overhead, leakage, expected loss, and customer friction. A passing technical test never proves ROI or realized value.",
+      "solution": "Model volume, build/run/shared governance cost, expected loss, leakage counter-metrics, payback period, and affected-stakeholder harm, reserving Value Realization strictly as a human judgment that can reopen Intention.",
+      "anchors": "Machine-Age Operating Model Intention-to-Value chain; Jesse's Outcomes/Results/Outputs reference; Explicit Security Proportionality; ESA Studio v4.1 Value Model.",
+      "comments": []
+    },
+    {
+      "id": "g10",
+      "name": "Machine-Readable Living Graph & Agent-Native Interfaces (MCP / Policy Export)",
+      "severity": "High",
+      "epistemic": "Active Engineering",
+      "then": "2005/2016 produced Word docs, PDFs, and Visio repositories consumed only by human architects.",
+      "now": "Both human leaders and operational AI agents must query the same architectural truth in real time: agents ask 'Am I authorized to do this?' over MCP while humans inspect plain-language consequences and retain exclusive decision rights.",
+      "solution": "Replace static documents with a typed, versioned architecture graph with cryptographic audit history, live artifact intake (IaC, IAM, MCP, OpenAPI), executable policy export (Rego/Cedar), and authenticated human-only decision endpoints.",
+      "anchors": "ESA Studio v4.1 Architecture Graph + MCP Server; O2E CP-001 to CP-010; Machine-Age Operating Model Move 4.",
+      "comments": []
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  const STORAGE_KEY = "esa_primitives_foundation_v1";
+  const initialScript = document.getElementById("esa-state-data");
+  const BASELINE_STATE = JSON.parse(initialScript.textContent);
+
+  let state = loadState();
+  let currentLens = "executive";
+  let currentDiagram = "quadrant";
+  let currentFilter = "all";
+  let currentSort = "default";
+  let editMode = false;
+  let activeDrawer = null; // { kind: 'primitive' | 'gap' | 'sources', id: string }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.primitives) && Array.isArray(parsed.gaps)) {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(BASELINE_STATE));
+  }
+
+  function saveState(quiet) {
+    state.updated = new Date().toISOString().slice(0, 10);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    updateStats();
+    renderDiagram();
+    if (!quiet) showToast("Saved locally in browser");
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._tid);
+    showToast._tid = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+
+  function isGoldmine(p) {
+    return p.status === "load_bearing" && p.ratings.adoption <= 2 && p.ratings.aiLeverage >= 4;
+  }
+
+  function ratingClass(v, invertColor) {
+    if (invertColor) return v <= 2 ? "low" : v === 3 ? "mid" : "high";
+    return v >= 4 ? "high" : v === 3 ? "mid" : "low";
+  }
+
+  function updateStats() {
+    const core = state.primitives.filter(p => p.status === "load_bearing");
+    const inv = state.primitives.filter(p => p.status !== "load_bearing");
+    const gold = state.primitives.filter(isGoldmine);
+    const noteCount = state.primitives.reduce((a, p) => a + (p.comments || []).length, 0) +
+      state.gaps.reduce((a, g) => a + (g.comments || []).length, 0);
+
+    document.getElementById("stat-core").textContent = `${core.length} / ${state.primitives.length}`;
+    document.getElementById("stat-core-meta").textContent = `${core.length} load-bearing primitives, ${inv.length} scaffolding patterns to invert`;
+    document.getElementById("stat-gold").textContent = `${gold.length}`;
+    document.getElementById("stat-gold-meta").textContent = `Low 20-yr adoption (<=2/5), high AI leverage (>=4/5)`;
+    document.getElementById("stat-gaps").textContent = `${state.gaps.length}`;
+    document.getElementById("stat-gaps-meta").textContent = noteCount
+      ? `${state.gaps.length} missing primitives · ${noteCount} reviewer note${noteCount === 1 ? "" : "s"}`
+      : `${state.gaps.length} missing machine-age primitives`;
+
+    const filterBtns = document.querySelectorAll("#prim-filters .filter-pill");
+    filterBtns.forEach(b => {
+      const f = b.dataset.filter;
+      if (f === "all") b.textContent = `All (${state.primitives.length})`;
+      if (f === "goldmine") b.textContent = `Dormant Goldmines (${gold.length})`;
+      if (f === "load_bearing") b.textContent = `Load-Bearing Core (${core.length})`;
+      if (f === "invert") b.textContent = `Invert / Retire (${inv.length})`;
+    });
+  }
+
+  /* ========================================================================
+   * LENS / APERTURE ADAPTATION
+   * ======================================================================== */
+  const LENS_COPY = {
+    executive: {
+      eyebrow: "Executive & Board Synthesis · Editable Reference",
+      title: "What survives from 20 years of security architecture, and what AI leadership requires next",
+      sub: "Focuses on business intent, clear risk limits, honest proof, and proportionality: separating enduring governance principles from 20 years of paperwork that stalled in practice.",
+      primDesc: "Plain-language executive view of the 15 book primitives. Click any row to see what it protects, why organizations struggled to sustain it, and how AI changes the economics."
+    },
+    architect: {
+      eyebrow: "Enterprise Security Architecture Blueprint · Editable Reference",
+      title: "Load-bearing primitives from SABSA (2005) & TOGAF (2016) bridged to machine-speed systems",
+      sub: "Full technical mapping across domains, conditional trust, control loops (P > D + R), logical services, external standards corroboration, and the 10 structural gaps for agentic estates.",
+      primDesc: "Architectural view with book page citations, external standards corroboration, 4-axis ratings, and direct mapping to the 12 operating-model primitives."
+    },
+    reviewer: {
+      eyebrow: "Multi-Agent & Peer Review Mode · Challenge & Annotate",
+      title: "Audit the claims, test the 4-axis ratings, and challenge what is missing",
+      sub: "Designed for external agents (Claude, Codex, Gemini) and security peers. Inspect epistemic boundaries (established standards vs. working hypotheses), challenge ratings, and export a review packet.",
+      primDesc: "Review view highlighting epistemic standing and open notes. Turn on Edit & Annotate to adjust scores, revise wording, or log challenges."
+    }
+  };
+
+  function applyLens(lens) {
+    currentLens = lens;
+    document.querySelectorAll(".lens-stop").forEach(btn => {
+      const on = btn.dataset.lens === lens;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+    const c = LENS_COPY[lens];
+    document.getElementById("hero-eyebrow").textContent = c.eyebrow;
+    document.getElementById("hero-title").textContent = c.title;
+    document.getElementById("hero-sub").textContent = c.sub;
+    document.getElementById("prim-section-desc").textContent = c.primDesc;
+    renderPrimitives();
+    renderGaps();
+  }
+
+  /* ========================================================================
+   * HERO SPOTLIGHT-AND-DIM
+   * ======================================================================== */
+  const FOCUS_REVEALS = {
+    core: {
+      label: "Load-Bearing Core · Keep the laws, invert the static paperwork",
+      text: "Thirteen primitives across SABSA (2005) and TOGAF Risk & Security (2016) remain structurally necessary: business attributes, two-way traceability, risk appetite, non-transitive trust, policy-authority domains, service/mechanism separation, multi-tiered controls, control loops (P > D + R), policy hierarchy, owner/custodian separation, information quality, baseline-to-transition architecture, and closed-loop assurance. Only two famous patterns should be inverted: the manual 6x6 matrix (make it a generated view) and sequential monthly ADM review boards (make conformance continuous).",
+      callout: "<strong>Corroboration test:</strong> All 13 load-bearing primitives are strongly supported by independent traditions including NIST SP 800-12/30/53/137/160/207, OECD (1992), ISO 31000/27001, Open FAIR, Leveson STAMP/STPA, and Object-Capability security."
+    },
+    goldmines: {
+      label: "Dormant Goldmines · Low 20-year adoption, highest AI-era leverage",
+      text: "Six primitives scored 2 or lower on 20-year enterprise adoption yet 4 or 5 on AI-era leverage: Business Attributes Profiles, Two-Way Traceability, Conditional Non-Transitive Trust, Service/Mechanism Separation, Control Loops & Time-Based Security (P > D + R), and Closed-Loop Assurance. They failed historically because manual maintenance cost too much, not because they were wrong.",
+      callout: "<strong>Why AI flips the equation:</strong> Living graphs and LLMs slash the drafting and discovery tax on these six primitives just as autonomous agents make operating without them unacceptably dangerous."
+    },
+    gaps: {
+      label: "10 Machine-Age Gaps · What 2005 and 2016 never had to solve",
+      text: "Even a perfect implementation of SABSA 2005 + TOGAF 2016 cannot govern autonomous agents safely. It lacks config-as-identity and delegated authority envelopes, context windows as untrusted execution boundaries, Interpretation as a bounded primitive, Omissions and wrongful refusal, speed-tiered destination gates, probabilistic-vs-deterministic partitioning, independent Trust Signals (TS1-TS4), Explicit Understanding of stale assumptions, CFO-grade Value Realization economics, and MCP/executable policy interfaces.",
+      callout: "<strong>Recommended next step:</strong> Review these 10 gaps with an external council (human CISOs + multi-model agents) and mark which belong in the enduring body of knowledge versus product machinery."
+    }
+  };
+
+  function setupHeroFocus() {
+    const group = document.getElementById("hero-cards");
+    const cards = group.querySelectorAll(".focus-card");
+    const panel = document.getElementById("hero-reveal");
+
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        const key = card.dataset.focus;
+        const already = card.classList.contains("focused");
+        cards.forEach(c => c.classList.remove("focused"));
+        if (already) {
+          group.classList.remove("has-focus");
+          panel.classList.remove("active");
+          return;
+        }
+        group.classList.add("has-focus");
+        card.classList.add("focused");
+        panel.classList.add("active");
+        const data = FOCUS_REVEALS[key];
+        document.getElementById("reveal-label").textContent = data.label;
+        document.getElementById("reveal-text").textContent = data.text;
+        document.getElementById("reveal-callout").innerHTML = data.callout;
+      });
+    });
+  }
+
+  /* ========================================================================
+   * 4 INTERACTIVE LIGHT-THEME SVG ARCHITECTURE REFERENCE DIAGRAMS
+   * ======================================================================== */
+  function renderDiagram() {
+    const stage = document.getElementById("svg-stage");
+    const legend = document.getElementById("diag-legend");
+    const title = document.getElementById("diag-title");
+    const sub = document.getElementById("diag-sub");
+
+    if (currentDiagram === "quadrant") {
+      title.textContent = "Map 1: 20-Year Enterprise Adoption vs. AI-Era Leverage (Live Scatter Plot)";
+      sub.textContent = "Plots all 15 book primitives from the rubric below. Click any node to open its full inspector. Edit ratings to see points move immediately.";
+      stage.innerHTML = buildQuadrantSVG();
+      legend.innerHTML = `
+        <span class="legend-item"><span class="legend-swatch" style="background:#1d4ed8;"></span>Dormant Goldmine (Low Adoption, High AI Leverage)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#047857;"></span>Enduring Pillar (Adopted &amp; High AI Leverage)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#b45309;"></span>Invert / Retire Scaffolding</span>
+        <span class="legend-item">Dot size reflects Load-Bearing Rigor (1 to 5)</span>
+      `;
+    } else if (currentDiagram === "stack") {
+      title.textContent = "Map 2: Cross-Framework Architecture Stack (SABSA, TOGAF, Explicit Security & Machine Speed)";
+      sub.textContent = "Shows how the 6 SABSA layers and TOGAF ADM Requirements Management align to Explicit Security's 6 functions (O2E) and the Intention-to-Value chain.";
+      stage.innerHTML = buildStackSVG();
+      legend.innerHTML = `
+        <span class="legend-item"><span class="legend-swatch" style="background:#172554;"></span>SABSA 2005 Layers</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#1d4ed8;"></span>TOGAF R&amp;S 2016 Anchor</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#047857;"></span>Explicit Security &amp; O2E Functions</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#b45309;"></span>Machine-Speed Extensions</span>
+      `;
+    } else if (currentDiagram === "graph") {
+      title.textContent = "Map 3: Unified Machine-Age Security Architecture Dependency Graph";
+      sub.textContent = "End-to-end flow connecting human Intent and Risk Appetite to Destination Gates, Independent Evidence, Bounded Interpretation, and Human Value Realization.";
+      stage.innerHTML = buildGraphSVG();
+      legend.innerHTML = `
+        <span class="legend-item"><span class="legend-swatch" style="background:#172554;"></span>Human-Only Accountability Node</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#1d4ed8;"></span>Carry-Forward Book Primitive</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#b45309;"></span>New Machine-Age Primitive</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#047857;"></span>Independent Evidence &amp; Feedback Loop</span>
+      `;
+    } else {
+      title.textContent = "Map 4: 2005/2016 Book Coverage vs. the 10 Machine-Age Architectural Gaps";
+      sub.textContent = "Contrasts what survives intact from the books, what must be inverted, and the 10 missing pillars required for autonomous agentic operations.";
+      stage.innerHTML = buildBridgeSVG();
+      legend.innerHTML = `
+        <span class="legend-item"><span class="legend-swatch" style="background:#047857;"></span>Carry Forward Intact (Upgraded with Live Data)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#64748b;"></span>Invert Static Deliverable to Living View</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#b91c1c;"></span>Critical Missing Gap</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#b45309;"></span>High Missing Gap</span>
+      `;
+    }
+
+    stage.querySelectorAll("[data-open-kind]").forEach(el => {
+      el.addEventListener("click", () => {
+        openDrawer(el.dataset.openKind, el.dataset.openId);
+      });
+    });
+  }
+
+  function buildQuadrantSVG() {
+    const W = 940, H = 510;
+    const padL = 74, padR = 26, padT = 50, padB = 54;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const colW = plotW / 5;
+    const rowH = plotH / 5;
+
+    const colCenter = v => padL + (v - 0.5) * colW;
+    const rowCenter = v => padT + (5 - v + 0.5) * rowH;
+    const midX = padL + 2 * colW;
+    const midY = padT + 2 * rowH;
+
+    // Group points by exact (adoption, aiLeverage) cell so pills fit cleanly inside each cell with zero collision
+    const groups = {};
+    state.primitives.forEach(p => {
+      const key = `${p.ratings.adoption}_${p.ratings.aiLeverage}`;
+      (groups[key] = groups[key] || []).push(p);
+    });
+
+    const nodes = [];
+    Object.values(groups).forEach(list => {
+      const count = list.length;
+      const step = count >= 3 ? 25 : 27;
+      list.forEach((p, i) => {
+        const cx = colCenter(p.ratings.adoption);
+        const baseY = rowCenter(p.ratings.aiLeverage);
+        const cy = baseY + (i - (count - 1) / 2) * step;
+        nodes.push({ p, cx, cy });
+      });
+    });
+
+    const dots = nodes.map(({ p, cx, cy }) => {
+      const gold = isGoldmine(p);
+      const fill = p.status !== "load_bearing" ? "#b45309" : gold ? "#1d4ed8" : "#047857";
+      const soft = p.status !== "load_bearing" ? "#fffbeb" : "#ffffff";
+      const border = p.status !== "load_bearing" ? "#fde68a" : gold ? "#93c5fd" : "#a7f3d0";
+      const pillW = colW - 14;
+      const x0 = cx - pillW / 2;
+      const dotR = 3.2 + p.ratings.rigor * 0.55;
+      const label = p.short.length > 21 ? p.short.slice(0, 20) + "." : p.short;
+      return `
+        <g class="svg-clickable" data-open-kind="primitive" data-open-id="${esc(p.id)}">
+          <rect x="${x0.toFixed(1)}" y="${(cy - 10.5).toFixed(1)}" width="${pillW.toFixed(1)}" height="21" rx="10.5" fill="${soft}" stroke="${border}" stroke-width="1.2"/>
+          <circle cx="${(x0 + 11).toFixed(1)}" cy="${cy.toFixed(1)}" r="${dotR.toFixed(1)}" fill="${fill}"/>
+          <text x="${(x0 + 21).toFixed(1)}" y="${(cy + 3.4).toFixed(1)}" font-size="9.8" font-weight="650" fill="#0f172a" font-family="-apple-system,sans-serif">${esc(label)}</text>
+        </g>
+      `;
+    }).join("");
+
+    const gridLines = [1, 2, 3, 4].map(i => `
+      <line x1="${(padL + i * colW).toFixed(1)}" y1="${padT}" x2="${(padL + i * colW).toFixed(1)}" y2="${H - padB}" stroke="#e2e8f0" stroke-width="0.9"/>
+      <line x1="${padL}" y1="${(padT + i * rowH).toFixed(1)}" x2="${W - padR}" y2="${(padT + i * rowH).toFixed(1)}" stroke="#e2e8f0" stroke-width="0.9"/>
+    `).join("");
+
+    const ticks = [1, 2, 3, 4, 5].map(v => `
+      <text x="${colCenter(v).toFixed(1)}" y="${H - padB + 19}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b" font-family="-apple-system,sans-serif">${v}</text>
+      <text x="${padL - 14}" y="${(rowCenter(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="600" fill="#64748b" font-family="-apple-system,sans-serif">${v}</text>
+    `).join("");
+
+    return `
+      <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="20-Year Adoption vs AI-Era Leverage quadrant chart">
+        <!-- Quadrant Tints -->
+        <rect x="${padL}" y="${padT}" width="${(midX - padL).toFixed(1)}" height="${(midY - padT).toFixed(1)}" fill="#eef4fc" opacity="0.82"/>
+        <rect x="${midX.toFixed(1)}" y="${padT}" width="${(W - padR - midX).toFixed(1)}" height="${(midY - padT).toFixed(1)}" fill="#ecfdf5" opacity="0.64"/>
+        <rect x="${padL}" y="${midY.toFixed(1)}" width="${(midX - padL).toFixed(1)}" height="${(H - padB - midY).toFixed(1)}" fill="#fffbeb" opacity="0.65"/>
+        <rect x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" width="${(W - padR - midX).toFixed(1)}" height="${(H - padB - midY).toFixed(1)}" fill="#f8fafc"/>
+
+        ${gridLines}
+        ${ticks}
+
+        <!-- Quadrant Dividers -->
+        <line x1="${midX.toFixed(1)}" y1="${padT}" x2="${midX.toFixed(1)}" y2="${H - padB}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <line x1="${padL}" y1="${midY.toFixed(1)}" x2="${W - padR}" y2="${midY.toFixed(1)}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+        <!-- Frame -->
+        <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+
+        <!-- Top & Bottom Quadrant Labels -->
+        <text x="${padL + 4}" y="${padT - 12}" font-size="11" font-weight="750" fill="#1d4ed8" font-family="-apple-system,sans-serif">DORMANT GOLDMINES (Adoption &le; 2, AI Leverage &ge; 4)</text>
+        <text x="${W - padR - 4}" y="${padT - 12}" text-anchor="end" font-size="11" font-weight="750" fill="#047857" font-family="-apple-system,sans-serif">ENDURING PILLARS (Adopted &amp; high AI leverage)</text>
+        <text x="${padL + 10}" y="${H - padB - 10}" font-size="10.5" font-weight="750" fill="#b45309" font-family="-apple-system,sans-serif">INVERT OR RETIRE (Static templates)</text>
+        <text x="${W - padR - 10}" y="${H - padB - 10}" text-anchor="end" font-size="10.5" font-weight="750" fill="#475569" font-family="-apple-system,sans-serif">LEGACY GOVERNANCE (Replace slow gates)</text>
+
+        <!-- Axis Titles -->
+        <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system,sans-serif">20-Year Enterprise Adoption (1 = Rare Shelfware, 5 = Universal Practice)</text>
+        <text x="20" y="${(padT + plotH / 2).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="-apple-system,sans-serif" transform="rotate(-90 20 ${(padT + plotH / 2).toFixed(1)})">AI-Era Leverage (1 = Low, 5 = Critical)</text>
+
+        ${dots}
+      </svg>
+    `;
+  }
+
+  function buildStackSVG() {
+    const rows = [
+      { y: 66,  sabsa: "1. Contextual (Business)", togaf: "Prelim + Phase A (Vision & Appetite)", o2e: "01 Direct (Intent & Risk Appetite)", gap: "Proportionality & Outsider Harm", pId: "p01", gId: "g04" },
+      { y: 122, sabsa: "2. Conceptual (Architect)", togaf: "Phase B (Policy, Domains, Trust)", o2e: "02 Design (Attributes & Boundaries)", gap: "Non-Human Principals & Envelopes", pId: "p04", gId: "g01" },
+      { y: 178, sabsa: "3. Logical (Designer)", togaf: "Phase C (Services & Data Quality)", o2e: "02 Design (Dependencies & Rules)", gap: "Context Window & Interpretation", pId: "p06", gId: "g02" },
+      { y: 234, sabsa: "4. Physical (Builder)", togaf: "Phase D-E (Mechanisms & SBBs)", o2e: "03 Execute (Destination Gates)", gap: "Deterministic vs. Probabilistic Split", pId: "p10", gId: "g05" },
+      { y: 290, sabsa: "5. Component (Tradesman)", togaf: "Phase F-G (Migration & Governance)", o2e: "03 Execute (Policy-as-Code / MCP)", gap: "Living Graph & MCP Interfaces", pId: "p12", gId: "g10" },
+      { y: 346, sabsa: "6. Operational (Service)", togaf: "Phase H (Change & Assurance)", o2e: "04 Assure -> 05 Decide -> 06 Evolve", gap: "Trust Signals TS1-TS4 & Value ROI", pId: "p13", gId: "g07" }
+    ];
+
+    const rowSvg = rows.map(r => `
+      <g>
+        <g class="svg-clickable" data-open-kind="primitive" data-open-id="${r.pId}">
+          <rect x="20" y="${r.y}" width="188" height="42" rx="8" fill="#172554"/>
+          <text x="114" y="${r.y + 25}" text-anchor="middle" fill="#ffffff" font-size="11.2" font-weight="650" font-family="-apple-system,sans-serif">${esc(r.sabsa)}</text>
+        </g>
+        <line x1="208" y1="${r.y + 21}" x2="232" y2="${r.y + 21}" stroke="#94a3b8" stroke-width="1.5"/>
+        <g class="svg-clickable" data-open-kind="primitive" data-open-id="${r.pId}">
+          <rect x="232" y="${r.y}" width="214" height="42" rx="8" fill="#eef4fc" stroke="#c7d7ef" stroke-width="1.2"/>
+          <text x="339" y="${r.y + 25}" text-anchor="middle" fill="#172554" font-size="11" font-weight="600" font-family="-apple-system,sans-serif">${esc(r.togaf)}</text>
+        </g>
+        <line x1="446" y1="${r.y + 21}" x2="470" y2="${r.y + 21}" stroke="#94a3b8" stroke-width="1.5"/>
+        <g class="svg-clickable" data-open-kind="primitive" data-open-id="${r.pId}">
+          <rect x="470" y="${r.y}" width="218" height="42" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2"/>
+          <text x="579" y="${r.y + 25}" text-anchor="middle" fill="#047857" font-size="11" font-weight="650" font-family="-apple-system,sans-serif">${esc(r.o2e)}</text>
+        </g>
+        <line x1="688" y1="${r.y + 21}" x2="712" y2="${r.y + 21}" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="${r.gId}">
+          <rect x="712" y="${r.y}" width="208" height="42" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.3"/>
+          <text x="816" y="${r.y + 25}" text-anchor="middle" fill="#92400e" font-size="11" font-weight="650" font-family="-apple-system,sans-serif">${esc(r.gap)}</text>
+        </g>
+      </g>
+    `).join("");
+
+    return `
+      <svg viewBox="0 0 940 438" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cross-framework architecture stack">
+        <!-- Column Headers -->
+        <text x="114" y="34" text-anchor="middle" font-size="11" font-weight="750" fill="#172554" font-family="-apple-system,sans-serif">SABSA 2005 (6 LAYERS)</text>
+        <text x="339" y="34" text-anchor="middle" font-size="11" font-weight="750" fill="#1d4ed8" font-family="-apple-system,sans-serif">TOGAF R&amp;S 2016 (ADM)</text>
+        <text x="579" y="34" text-anchor="middle" font-size="11" font-weight="750" fill="#047857" font-family="-apple-system,sans-serif">EXPLICIT SECURITY &amp; O2E</text>
+        <text x="816" y="34" text-anchor="middle" font-size="11" font-weight="750" fill="#b45309" font-family="-apple-system,sans-serif">NEW FOR MACHINE SPEED</text>
+        <line x1="20" y1="48" x2="920" y2="48" stroke="#e2e8f0" stroke-width="1.2"/>
+
+        ${rowSvg}
+
+        <!-- Bottom Spine Bar -->
+        <g class="svg-clickable" data-open-kind="primitive" data-open-id="p02">
+          <rect x="20" y="398" width="900" height="28" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="470" y="416" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a" font-family="-apple-system,sans-serif">CONTINUOUS SPINE: Two-Way Traceability + Requirements Management + Explicit Understanding + Cryptographic Audit History</text>
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildGraphSVG() {
+    return `
+      <svg viewBox="0 0 940 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Unified machine-age architecture dependency graph">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1.5 L8.5 5 L0 8.5 z" fill="#64748b"/>
+          </marker>
+          <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1.5 L8.5 5 L0 8.5 z" fill="#047857"/>
+          </marker>
+          <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 1.5 L8.5 5 L0 8.5 z" fill="#b45309"/>
+          </marker>
+        </defs>
+
+        <!-- Stage Band Labels -->
+        <text x="98" y="24" text-anchor="middle" font-size="10.5" font-weight="750" fill="#172554" font-family="-apple-system,sans-serif">1. INTENTION (HUMAN)</text>
+        <text x="320" y="24" text-anchor="middle" font-size="10.5" font-weight="750" fill="#1d4ed8" font-family="-apple-system,sans-serif">2. AUTHORITY &amp; BOUNDARIES</text>
+        <text x="565" y="24" text-anchor="middle" font-size="10.5" font-weight="750" fill="#b45309" font-family="-apple-system,sans-serif">3. EXECUTION AT MACHINE SPEED</text>
+        <text x="815" y="24" text-anchor="middle" font-size="10.5" font-weight="750" fill="#047857" font-family="-apple-system,sans-serif">4. PROOF &amp; VALUE</text>
+
+        <!-- Column 1: Intent & Risk Appetite -->
+        <g class="svg-clickable" data-open-kind="primitive" data-open-id="p01">
+          <rect x="20" y="46" width="156" height="62" rx="10" fill="#172554"/>
+          <text x="98" y="72" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="-apple-system,sans-serif">Business Intent &amp;</text>
+          <text x="98" y="88" text-anchor="middle" fill="#dbeafe" font-size="10.5" font-family="-apple-system,sans-serif">Business Attributes</text>
+        </g>
+        <g class="svg-clickable" data-open-kind="primitive" data-open-id="p03">
+          <rect x="20" y="132" width="156" height="62" rx="10" fill="#172554"/>
+          <text x="98" y="158" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" font-family="-apple-system,sans-serif">Risk Appetite &amp;</text>
+          <text x="98" y="174" text-anchor="middle" fill="#dbeafe" font-size="10.5" font-family="-apple-system,sans-serif">Firm Policy Limits</text>
+        </g>
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="g08">
+          <rect x="20" y="220" width="156" height="62" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+          <text x="98" y="246" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700" font-family="-apple-system,sans-serif">Explicit Understanding</text>
+          <text x="98" y="262" text-anchor="middle" fill="#78350f" font-size="10" font-family="-apple-system,sans-serif">Assumptions &amp; Dependencies</text>
+        </g>
+
+        <!-- Column 2: Identity, Authority, Domains -->
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="g01">
+          <rect x="226" y="46" width="188" height="62" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+          <text x="320" y="71" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700" font-family="-apple-system,sans-serif">Party &amp; Agent Identity</text>
+          <text x="320" y="87" text-anchor="middle" fill="#78350f" font-size="10" font-family="-apple-system,sans-serif">Config Hash + Delegated Envelope</text>
+        </g>
+        <g class="svg-clickable" data-open-kind="primitive" data-open-id="p05">
+          <rect x="226" y="132" width="188" height="62" rx="10" fill="#eef4fc" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text x="320" y="157" text-anchor="middle" fill="#172554" font-size="11.5" font-weight="700" font-family="-apple-system,sans-serif">Domains &amp; Trust Rules</text>
+          <text x="320" y="173" text-anchor="middle" fill="#334155" font-size="10" font-family="-apple-system,sans-serif">Non-Transitive · Tightens Down</text>
+        </g>
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="g02">
+          <rect x="226" y="220" width="188" height="62" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+          <text x="320" y="245" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700" font-family="-apple-system,sans-serif">Context &amp; Tool Ingress</text>
+          <text x="320" y="261" text-anchor="middle" fill="#78350f" font-size="10" font-family="-apple-system,sans-serif">Untrusted Data vs. Instructions</text>
+        </g>
+
+        <!-- Column 3: Speed-Tiered Gates & Execution -->
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="g05">
+          <rect x="466" y="46" width="198" height="68" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+          <text x="565" y="70" text-anchor="middle" fill="#991b1b" font-size="11.5" font-weight="750" font-family="-apple-system,sans-serif">Destination Gates (Code)</text>
+          <text x="565" y="86" text-anchor="middle" fill="#7f1d1d" font-size="9.8" font-family="-apple-system,sans-serif">Seconds: Caps · Narrow Auto</text>
+          <text x="565" y="100" text-anchor="middle" fill="#7f1d1d" font-size="9.8" font-family="-apple-system,sans-serif">Widening: Always Waits for Human</text>
+        </g>
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="g03">
+          <rect x="466" y="136" width="198" height="62" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+          <text x="565" y="161" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700" font-family="-apple-system,sans-serif">Bounded Interpretation</text>
+          <text x="565" y="177" text-anchor="middle" fill="#78350f" font-size="9.8" font-family="-apple-system,sans-serif">Cannot Widen Access or Self-Prove</text>
+        </g>
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="g04">
+          <rect x="466" y="220" width="198" height="62" rx="10" fill="#eef4fc" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text x="565" y="245" text-anchor="middle" fill="#172554" font-size="11.5" font-weight="700" font-family="-apple-system,sans-serif">Actions &amp; Omissions</text>
+          <text x="565" y="261" text-anchor="middle" fill="#334155" font-size="9.8" font-family="-apple-system,sans-serif">Tracks Missing Work &amp; Wrongful Refusal</text>
+        </g>
+
+        <!-- Column 4: Independent Evidence & Human Value -->
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="g07">
+          <rect x="716" y="46" width="204" height="72" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+          <text x="818" y="71" text-anchor="middle" fill="#047857" font-size="11.5" font-weight="750" font-family="-apple-system,sans-serif">Independent Evidence</text>
+          <text x="818" y="87" text-anchor="middle" fill="#065f46" font-size="10" font-family="-apple-system,sans-serif">Trust Signals TS1-TS4 · Signed</text>
+          <text x="818" y="102" text-anchor="middle" fill="#065f46" font-size="10" font-family="-apple-system,sans-serif">Decay &amp; Auto-Reopen Decisions</text>
+        </g>
+        <g class="svg-clickable" data-open-kind="primitive" data-open-id="p08">
+          <rect x="716" y="138" width="204" height="58" rx="10" fill="#eef4fc" stroke="#1d4ed8" stroke-width="1.4"/>
+          <text x="818" y="162" text-anchor="middle" fill="#172554" font-size="11.5" font-weight="700" font-family="-apple-system,sans-serif">Control Loops (P &gt; D + R)</text>
+          <text x="818" y="178" text-anchor="middle" fill="#334155" font-size="10" font-family="-apple-system,sans-serif">Blast Radius &amp; Live Drift Detection</text>
+        </g>
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="g09">
+          <rect x="716" y="216" width="204" height="68" rx="10" fill="#172554"/>
+          <text x="818" y="241" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="750" font-family="-apple-system,sans-serif">Human Value Realization</text>
+          <text x="818" y="257" text-anchor="middle" fill="#dbeafe" font-size="9.8" font-family="-apple-system,sans-serif">Net Benefit, Leakage, Friction &amp; Harm</text>
+          <text x="818" y="271" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-family="-apple-system,sans-serif">Strictly Human Judgment</text>
+        </g>
+
+        <!-- Forward Edges -->
+        <line x1="176" y1="77" x2="224" y2="77" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="176" y1="163" x2="224" y2="163" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="176" y1="251" x2="224" y2="251" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="414" y1="77" x2="464" y2="77" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="414" y1="163" x2="464" y2="163" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="414" y1="251" x2="464" y2="251" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="664" y1="80" x2="714" y2="80" stroke="#047857" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+        <line x1="664" y1="167" x2="714" y2="167" stroke="#047857" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+        <line x1="664" y1="251" x2="714" y2="251" stroke="#047857" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+
+        <!-- Feedback Loop 1: Value Reopens Intent -->
+        <path d="M 818 284 L 818 356 L 98 356 L 98 286" fill="none" stroke="#172554" stroke-width="1.8" marker-end="url(#arr)"/>
+        <rect x="290" y="343" width="360" height="24" rx="12" fill="#eef4fc" stroke="#c7d7ef" stroke-width="1"/>
+        <text x="470" y="359" text-anchor="middle" font-size="10.5" font-weight="700" fill="#172554" font-family="-apple-system,sans-serif">FEEDBACK 1: Value Realization &amp; Harm Reopen Intent and Appetite</text>
+
+        <!-- Feedback Loop 2: Confirmed Findings Harden into Deterministic Code -->
+        <path d="M 818 118 L 818 130 L 565 130 L 565 116" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrAmber)"/>
+        <text x="692" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309" font-family="-apple-system,sans-serif">Harden confirmed findings into code gates</text>
+
+        <!-- Bottom Living Graph Bar -->
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="g10">
+          <rect x="20" y="382" width="900" height="26" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+          <text x="470" y="399" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" font-family="-apple-system,sans-serif">SUBSTRATE: Typed Versioned Architecture Graph · Live Artifact Intake · Rego/Cedar Policy Export · Authenticated MCP &amp; Human-Only Decisions</text>
+        </g>
+      </svg>
+    `;
+  }
+
+  function buildBridgeSVG() {
+    const keep = state.primitives.filter(p => p.status === "load_bearing").slice(0, 7);
+    const keep2 = state.primitives.filter(p => p.status === "load_bearing").slice(7);
+    const inv = state.primitives.filter(p => p.status !== "load_bearing");
+
+    const col1 = keep.map((p, i) => `
+      <g class="svg-clickable" data-open-kind="primitive" data-open-id="${esc(p.id)}">
+        <rect x="20" y="${54 + i * 44}" width="210" height="34" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.1"/>
+        <text x="32" y="${75 + i * 44}" font-size="10.8" font-weight="650" fill="#065f46" font-family="-apple-system,sans-serif">${esc(p.short)}</text>
+        <text x="218" y="${75 + i * 44}" text-anchor="end" font-size="10" font-weight="700" fill="#047857" font-family="-apple-system,sans-serif">AI ${p.ratings.aiLeverage}/5</text>
+      </g>
+    `).join("");
+
+    const col2Keep = keep2.map((p, i) => `
+      <g class="svg-clickable" data-open-kind="primitive" data-open-id="${esc(p.id)}">
+        <rect x="246" y="${54 + i * 44}" width="206" height="34" rx="7" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.1"/>
+        <text x="258" y="${75 + i * 44}" font-size="10.8" font-weight="650" fill="#065f46" font-family="-apple-system,sans-serif">${esc(p.short)}</text>
+        <text x="440" y="${75 + i * 44}" text-anchor="end" font-size="10" font-weight="700" fill="#047857" font-family="-apple-system,sans-serif">AI ${p.ratings.aiLeverage}/5</text>
+      </g>
+    `).join("");
+
+    const col2Inv = inv.map((p, i) => `
+      <g class="svg-clickable" data-open-kind="primitive" data-open-id="${esc(p.id)}">
+        <rect x="246" y="${318 + i * 42}" width="206" height="34" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+        <text x="258" y="${339 + i * 42}" font-size="10.5" font-weight="650" fill="#475569" font-family="-apple-system,sans-serif">Invert: ${esc(p.short)}</text>
+      </g>
+    `).join("");
+
+    const wrapTwo = (text, max) => {
+      const words = text.split(/\s+/);
+      let l1 = "", l2 = "";
+      words.forEach(w => {
+        if (!l2 && (l1 + " " + w).trim().length <= max) l1 = (l1 + " " + w).trim();
+        else l2 = (l2 + " " + w).trim();
+      });
+      if (l2.length > max + 2) l2 = l2.slice(0, max - 1) + "...";
+      return [l1, l2];
+    };
+
+    const gapCols = state.gaps.map((g, i) => {
+      const col = i < 5 ? 0 : 1;
+      const row = i % 5;
+      const x = 492 + col * 218;
+      const y = 54 + row * 68;
+      const crit = g.severity === "Critical";
+      const fill = crit ? "#fef2f2" : "#fffbeb";
+      const stroke = crit ? "#fecaca" : "#fde68a";
+      const ink = crit ? "#991b1b" : "#92400e";
+      const [line1, line2] = wrapTwo(g.name, 30);
+      return `
+        <g class="svg-clickable" data-open-kind="gap" data-open-id="${esc(g.id)}">
+          <rect x="${x}" y="${y}" width="208" height="58" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+          <text x="${x + 10}" y="${y + 16}" font-size="9.2" font-weight="750" fill="${ink}" font-family="-apple-system,sans-serif">${esc(g.severity.toUpperCase())} GAP · ${esc(g.id.toUpperCase())}</text>
+          <text x="${x + 10}" y="${y + 33}" font-size="10.4" font-weight="650" fill="#0f172a" font-family="-apple-system,sans-serif">${esc(line1)}</text>
+          ${line2 ? `<text x="${x + 10}" y="${y + 47}" font-size="10.2" font-weight="600" fill="#334155" font-family="-apple-system,sans-serif">${esc(line2)}</text>` : ""}
+        </g>
+      `;
+    }).join("");
+
+    return `
+      <svg viewBox="0 0 940 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Book coverage versus 10 machine-age gaps">
+        <text x="236" y="28" text-anchor="middle" font-size="11.5" font-weight="750" fill="#047857" font-family="-apple-system,sans-serif">IN THE 2005 / 2016 BOOKS (KEEP &amp; AUTOMATE)</text>
+        <text x="706" y="28" text-anchor="middle" font-size="11.5" font-weight="750" fill="#991b1b" font-family="-apple-system,sans-serif">MISSING FROM THE BOOKS (10 MACHINE-AGE GAPS)</text>
+        <line x1="472" y1="16" x2="472" y2="396" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+        ${col1}
+        ${col2Keep}
+        ${col2Inv}
+        ${gapCols}
+      </svg>
+    `;
+  }
+
+  /* ========================================================================
+   * PRIMITIVES LIST RENDER & INTERACTION
+   * ======================================================================== */
+  function getFilteredPrimitives() {
+    let list = state.primitives.slice();
+    if (currentFilter === "goldmine") list = list.filter(isGoldmine);
+    else if (currentFilter === "load_bearing") list = list.filter(p => p.status === "load_bearing");
+    else if (currentFilter === "invert") list = list.filter(p => p.status !== "load_bearing");
+    else if (currentFilter === "sabsa") list = list.filter(p => p.origin === "SABSA 2005" || p.origin === "Both");
+    else if (currentFilter === "togaf") list = list.filter(p => p.origin === "TOGAF 2016" || p.origin === "Both");
+    else if (currentFilter === "commented") list = list.filter(p => (p.comments || []).length > 0);
+
+    if (currentSort === "gap") {
+      list.sort((a, b) => (b.ratings.aiLeverage - b.ratings.adoption) - (a.ratings.aiLeverage - a.ratings.adoption));
+    } else if (currentSort === "rigor") {
+      list.sort((a, b) => b.ratings.rigor - a.ratings.rigor || b.ratings.aiLeverage - a.ratings.aiLeverage);
+    } else if (currentSort === "adoption") {
+      list.sort((a, b) => a.ratings.adoption - b.ratings.adoption);
+    } else if (currentSort === "corroboration") {
+      list.sort((a, b) => b.ratings.corroboration - a.ratings.corroboration);
+    }
+    return list;
+  }
+
+  function renderPrimitives() {
+    const container = document.getElementById("primitives-list");
+    const items = getFilteredPrimitives();
+    if (!items.length) {
+      container.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);">No primitives match this filter.</div>`;
+      return;
+    }
+
+    container.innerHTML = items.map(p => {
+      const gold = isGoldmine(p);
+      const statusBadge = p.status !== "load_bearing"
+        ? `<span class="badge amber">Invert / Retire</span>`
+        : gold
+          ? `<span class="badge accent">Dormant Goldmine</span>`
+          : `<span class="badge ok">Load-Bearing</span>`;
+      const commentBadge = (p.comments && p.comments.length)
+        ? `<span class="badge amber">${p.comments.length} note${p.comments.length === 1 ? "" : "s"}</span>`
+        : "";
+      const leadText = currentLens === "executive" ? p.execSummary : p.summary;
+
+      return `
+        <div class="prim-row" data-pid="${esc(p.id)}">
+          <button type="button" class="prim-row-btn" data-toggle="${esc(p.id)}" aria-expanded="false">
+            <div class="prim-main">
+              <div class="prim-top">
+                <span class="prim-name">${esc(p.name)}</span>
+                ${statusBadge}
+                <span class="badge">${esc(p.origin)}</span>
+                ${currentLens === "reviewer" ? `<span class="badge">${esc(p.epistemic)}</span>` : ""}
+                ${commentBadge}
+              </div>
+              <div class="prim-summary">${esc(leadText)}</div>
+              <div class="prim-meta-line">
+                <span>Layer: ${esc(p.layer)}</span>
+                ${currentLens !== "executive" ? `<span>Source: ${esc(p.citation.slice(0, 72))}${p.citation.length > 72 ? "..." : ""}</span>` : ""}
+              </div>
+            </div>
+            <div class="rating-strip" aria-label="4-axis ratings out of 5">
+              <div class="r-cell"><span class="r-lbl">Rigor</span><span class="r-val ${ratingClass(p.ratings.rigor)}">${p.ratings.rigor}</span></div>
+              <div class="r-cell"><span class="r-lbl">Support</span><span class="r-val ${ratingClass(p.ratings.corroboration)}">${p.ratings.corroboration}</span></div>
+              <div class="r-cell"><span class="r-lbl">20y Use</span><span class="r-val ${ratingClass(p.ratings.adoption)}">${p.ratings.adoption}</span></div>
+              <div class="r-cell"><span class="r-lbl">AI Era</span><span class="r-val ${ratingClass(p.ratings.aiLeverage)}">${p.ratings.aiLeverage}</span></div>
+            </div>
+            <span class="wf-chev" aria-hidden="true">&#8250;</span>
+          </button>
+
+          <div class="prim-expand">
+            <div class="expand-grid">
+              <div class="detail-box">
+                <h4>Why It Is Load-Bearing (or Replaceable)</h4>
+                <p class="editable-field" data-edit-kind="primitive" data-edit-id="${esc(p.id)}" data-edit-field="whyLoadBearing" contenteditable="${editMode}">${esc(p.whyLoadBearing)}</p>
+              </div>
+              <div class="detail-box">
+                <h4>External Standards &amp; Body-of-Work Support</h4>
+                <p class="editable-field" data-edit-kind="primitive" data-edit-id="${esc(p.id)}" data-edit-field="corroboration" contenteditable="${editMode}">${esc(p.corroboration)}</p>
+              </div>
+              <div class="detail-box">
+                <h4>20-Year Adoption Record &amp; Why</h4>
+                <p class="editable-field" data-edit-kind="primitive" data-edit-id="${esc(p.id)}" data-edit-field="adoptionWhy" contenteditable="${editMode}">${esc(p.adoptionWhy)}</p>
+              </div>
+              <div class="detail-box">
+                <h4>AI Transformation &amp; Operating Model Value</h4>
+                <p class="editable-field" data-edit-kind="primitive" data-edit-id="${esc(p.id)}" data-edit-field="aiEraValue" contenteditable="${editMode}">${esc(p.aiEraValue)}</p>
+              </div>
+            </div>
+
+            <div class="rating-editor edit-only">
+              ${buildRatingSelect(p, "rigor", "Load-Bearing Rigor")}
+              ${buildRatingSelect(p, "corroboration", "External Corroboration")}
+              ${buildRatingSelect(p, "adoption", "20-Year Adoption")}
+              ${buildRatingSelect(p, "aiLeverage", "AI-Era Leverage")}
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;">
+              <span style="font-size:12px;color:var(--muted);"><strong>Book Citation:</strong> ${esc(p.citation)}</span>
+              <button type="button" class="chip-btn accent-chip" data-inspect-prim="${esc(p.id)}">Open Full Inspector &amp; Reviewer Notes</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    container.querySelectorAll("[data-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const row = btn.closest(".prim-row");
+        const open = row.classList.toggle("expanded");
+        btn.setAttribute("aria-expanded", String(open));
+      });
+    });
+
+    container.querySelectorAll("[data-inspect-prim]").forEach(btn => {
+      btn.addEventListener("click", () => openDrawer("primitive", btn.dataset.inspectPrim));
+    });
+
+    bindInlineEditors(container);
+  }
+
+  function buildRatingSelect(p, axis, label) {
+    const opts = [1, 2, 3, 4, 5].map(n =>
+      `<option value="${n}" ${p.ratings[axis] === n ? "selected" : ""}>${n} / 5</option>`
+    ).join("");
+    return `<label>${esc(label)}<select data-rate-id="${esc(p.id)}" data-rate-axis="${axis}">${opts}</select></label>`;
+  }
+
+  function bindInlineEditors(root) {
+    root.querySelectorAll(".editable-field").forEach(el => {
+      el.addEventListener("blur", () => {
+        if (!editMode) return;
+        const kind = el.dataset.editKind;
+        const id = el.dataset.editId;
+        const field = el.dataset.editField;
+        const list = kind === "primitive" ? state.primitives : state.gaps;
+        const item = list.find(x => x.id === id);
+        if (item && item[field] !== el.textContent.trim()) {
+          item[field] = el.textContent.trim();
+          saveState();
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-rate-id]").forEach(sel => {
+      sel.addEventListener("change", () => {
+        const p = state.primitives.find(x => x.id === sel.dataset.rateId);
+        if (!p) return;
+        p.ratings[sel.dataset.rateAxis] = Number(sel.value);
+        saveState();
+        // Refresh mini strip without collapsing row
+        const row = sel.closest(".prim-row");
+        if (row) {
+          const vals = row.querySelectorAll(".r-val");
+          const keys = ["rigor", "corroboration", "adoption", "aiLeverage"];
+          vals.forEach((vEl, i) => {
+            const v = p.ratings[keys[i]];
+            vEl.textContent = v;
+            vEl.className = "r-val " + ratingClass(v);
+          });
+        }
+      });
+    });
+  }
+
+  /* ========================================================================
+   * GAPS GRID RENDER
+   * ======================================================================== */
+  function renderGaps() {
+    const grid = document.getElementById("gaps-grid");
+    grid.innerHTML = state.gaps.map(g => {
+      const sevClass = g.severity === "Critical" ? "danger" : "amber";
+      const notes = (g.comments || []).length;
+      return `
+        <article class="gap-card">
+          <div class="gap-head">
+            <div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+                <span class="badge ${sevClass}">${esc(g.severity)} Gap</span>
+                <span class="badge">${esc(g.id.toUpperCase())}</span>
+                ${currentLens === "reviewer" ? `<span class="badge">${esc(g.epistemic)}</span>` : ""}
+                ${notes ? `<span class="badge accent">${notes} note${notes === 1 ? "" : "s"}</span>` : ""}
+              </div>
+              <h3 class="gap-title">${esc(g.name)}</h3>
+            </div>
+          </div>
+          <div class="gap-contrast">
+            <div class="gap-pane then">
+              <span class="gap-pane-lbl">2005 / 2016 Assumption</span>
+              <div class="editable-field" data-edit-kind="gap" data-edit-id="${esc(g.id)}" data-edit-field="then" contenteditable="${editMode}">${esc(g.then)}</div>
+            </div>
+            <div class="gap-pane now">
+              <span class="gap-pane-lbl">Machine-Age Requirement</span>
+              <div class="editable-field" data-edit-kind="gap" data-edit-id="${esc(g.id)}" data-edit-field="now" contenteditable="${editMode}">${esc(g.now)}</div>
+            </div>
+          </div>
+          <div style="font-size:12.8px;color:var(--ink-2);">
+            <strong style="color:var(--ink);">Architectural fix:</strong>
+            <span class="editable-field" data-edit-kind="gap" data-edit-id="${esc(g.id)}" data-edit-field="solution" contenteditable="${editMode}">${esc(g.solution)}</span>
+          </div>
+          <div class="gap-foot">
+            <span>${esc(g.anchors)}</span>
+            <button type="button" class="foot-link" data-inspect-gap="${esc(g.id)}">Inspect &amp; Annotate &#8594;</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-inspect-gap]").forEach(btn => {
+      btn.addEventListener("click", () => openDrawer("gap", btn.dataset.inspectGap));
+    });
+    bindInlineEditors(grid);
+  }
+
+  /* ========================================================================
+   * LEVEL-2 INSPECTOR DRAWER
+   * ======================================================================== */
+  function openDrawer(kind, id) {
+    activeDrawer = { kind, id };
+    const backdrop = document.getElementById("drawer-backdrop");
+    const kicker = document.getElementById("drawer-kicker");
+    const title = document.getElementById("drawer-title");
+    const body = document.getElementById("drawer-content");
+
+    if (kind === "sources") {
+      kicker.textContent = "Provenance & Corpus Inventory";
+      title.textContent = "Sources, Epistemic Standing & Honest Limits";
+      body.innerHTML = `
+        <div class="drawer-block">
+          <h4>Primary Books Indexed Locally (640 pages, 1,961 chunks)</h4>
+          <p><strong>SABSA Blue Book (2005):</strong> John Sherwood, Andrew Clark &amp; David Lynas, <em>Enterprise Security Architecture: A Business-Driven Approach</em> (CMP Books, 597 pp.). Verified tables: Table 3-3 (6x6 matrix), Table 6-2 (Business Attributes), Table 9-8 (Business Risk Model), Table 10-1 (Registration &amp; Trust), Table 11-2 (Logical Security Services).</p>
+          <p style="margin-top:8px;"><strong>Open Group TOGAF Guide (2016):</strong> <em>Integrating Risk and Security within a TOGAF Enterprise Architecture</em> (43 pp.). Verified sections: 5.1.1-5.1.3 (Objectives, Principles, Risk Appetite), 5.3 (Policy, Domains, Trust, Risk Register), 5.4 (Services Catalog, Classification, Data Quality), 5.8-5.10 (Governance, Change, Requirements Management).</p>
+        </div>
+        <div class="drawer-block">
+          <h4>Direction &amp; Operating Model Sources (December 2026)</h4>
+          <p><strong>Explicit Security Working Thesis:</strong> Working definition of explicitness, four characteristics (Explicit, Adaptive, Verifiable, Proportionate), Explicit Understanding (flood relief lodging case), firm limits vs. adjustable protections, and historical citations (OECD 1992, NIST SP 800-14, NIST SP 800-12 Rev. 1, NIST SP 800-137).</p>
+          <p style="margin-top:8px;"><strong>Cybersecurity at Machine Speed (Machine-Age Operating Model):</strong> 12 building blocks (including Action or Omission and Interpretation), Four Moves, Speed Decides Who Decides, Seven Durable Commitments, and Intention-to-Value chain.</p>
+          <p style="margin-top:8px;"><strong>Outcomes to Evidence (O2E) &amp; ESA Studio v4.1:</strong> Six operating functions (Direct through Evolve), Trust Signals TS1 to TS4, three separate gates (Confidence, Decision Readiness, Authority), and verified $9,000 vs. $108,000 Meridian refund agent case.</p>
+        </div>
+        <div class="drawer-block">
+          <h4>Honest Limits</h4>
+          <p>1. Full TOGAF 9.1 / 10 ABB-SBB mechanics are referenced only where corroborated; only the 2016 Risk and Security Guide is indexed in full locally.<br>
+          2. 20-Year Enterprise Adoption and AI-Era Leverage ratings are structured practitioner judgments, not empirical survey statistics.<br>
+          3. All edits in this HTML stay local in your browser until you click <strong>Download Updated HTML</strong> or export Markdown/JSON.</p>
+        </div>
+      `;
+    } else if (kind === "primitive") {
+      const p = state.primitives.find(x => x.id === id);
+      if (!p) return;
+      kicker.textContent = `${p.origin} · ${p.layer} · ${p.epistemic}`;
+      title.textContent = p.name;
+      body.innerHTML = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="badge ${p.status === "load_bearing" ? "ok" : "amber"}">${p.status === "load_bearing" ? "Load-Bearing Primitive" : "Invert / Retire Pattern"}</span>
+          ${isGoldmine(p) ? `<span class="badge accent">Dormant Goldmine</span>` : ""}
+          <span class="badge">Rigor ${p.ratings.rigor}/5</span>
+          <span class="badge">Support ${p.ratings.corroboration}/5</span>
+          <span class="badge">20y Use ${p.ratings.adoption}/5</span>
+          <span class="badge">AI Era ${p.ratings.aiLeverage}/5</span>
+        </div>
+        <div class="drawer-block"><h4>Exact Book Citation</h4><p>${esc(p.citation)}</p></div>
+        <div class="drawer-block"><h4>Plain-Language Summary (Editable in Edit Mode)</h4><p class="editable-field" data-edit-kind="primitive" data-edit-id="${esc(p.id)}" data-edit-field="summary" contenteditable="${editMode}">${esc(p.summary)}</p></div>
+        <div class="drawer-block"><h4>Why It Is Load-Bearing</h4><p class="editable-field" data-edit-kind="primitive" data-edit-id="${esc(p.id)}" data-edit-field="whyLoadBearing" contenteditable="${editMode}">${esc(p.whyLoadBearing)}</p></div>
+        <div class="drawer-block"><h4>External Corroboration (Other Bodies of Work)</h4><p class="editable-field" data-edit-kind="primitive" data-edit-id="${esc(p.id)}" data-edit-field="corroboration" contenteditable="${editMode}">${esc(p.corroboration)}</p></div>
+        <div class="drawer-block"><h4>20-Year Enterprise Adoption &amp; Why</h4><p class="editable-field" data-edit-kind="primitive" data-edit-id="${esc(p.id)}" data-edit-field="adoptionWhy" contenteditable="${editMode}">${esc(p.adoptionWhy)}</p></div>
+        <div class="drawer-block"><h4>AI-Era Leverage &amp; Operating Model Alignment</h4><p class="editable-field" data-edit-kind="primitive" data-edit-id="${esc(p.id)}" data-edit-field="aiEraValue" contenteditable="${editMode}">${esc(p.aiEraValue)}</p><p style="margin-top:6px;font-size:12.5px;color:var(--accent);"><strong>Link:</strong> ${esc(p.operatingModelLink)}</p></div>
+        ${buildCommentsSection("primitive", p)}
+      `;
+    } else if (kind === "gap") {
+      const g = state.gaps.find(x => x.id === id);
+      if (!g) return;
+      kicker.textContent = `${g.severity} Machine-Age Gap · ${g.epistemic}`;
+      title.textContent = g.name;
+      body.innerHTML = `
+        <div class="drawer-block"><h4>What 2005 / 2016 Assumed</h4><p class="editable-field" data-edit-kind="gap" data-edit-id="${esc(g.id)}" data-edit-field="then" contenteditable="${editMode}">${esc(g.then)}</p></div>
+        <div class="drawer-block"><h4>What the Machine Age Demands</h4><p class="editable-field" data-edit-kind="gap" data-edit-id="${esc(g.id)}" data-edit-field="now" contenteditable="${editMode}">${esc(g.now)}</p></div>
+        <div class="drawer-block"><h4>How Operating Model &amp; Platform Address It</h4><p class="editable-field" data-edit-kind="gap" data-edit-id="${esc(g.id)}" data-edit-field="solution" contenteditable="${editMode}">${esc(g.solution)}</p></div>
+        <div class="drawer-block"><h4>Anchors &amp; Corroborating Work</h4><p>${esc(g.anchors)}</p></div>
+        ${buildCommentsSection("gap", g)}
+      `;
+    }
+
+    bindInlineEditors(body);
+    bindCommentForm(body);
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+  }
+
+  function buildCommentsSection(kind, item) {
+    const list = (item.comments || []).map((c, idx) => `
+      <div class="comment-item">
+        <div class="comment-head">
+          <span><strong>${esc(c.author)}</strong> · <span class="badge ${c.stance === "Challenge" ? "danger" : c.stance === "Endorse" ? "ok" : "amber"}">${esc(c.stance)}</span> · ${esc(c.date)}</span>
+          <button type="button" class="foot-link" data-del-comment="${idx}" data-del-kind="${kind}" data-del-id="${esc(item.id)}">Remove</button>
+        </div>
+        <div style="font-size:13px;color:var(--ink-2);">${esc(c.text)}</div>
+      </div>
+    `).join("");
+
+    return `
+      <div class="drawer-block">
+        <h4>Reviewer Notes &amp; Challenges (${(item.comments || []).length})</h4>
+        ${list || `<p style="color:var(--muted);font-size:12.8px;margin-bottom:8px;">No review notes yet. Add a note, challenge, or citation check below.</p>`}
+        <form class="comment-form" data-comment-kind="${kind}" data-comment-id="${esc(item.id)}">
+          <div class="comment-row">
+            <input type="text" name="author" class="field-input" value="Jesse Pike" placeholder="Reviewer or Agent Name" required>
+            <select name="stance" class="field-select">
+              <option value="Endorse">Endorse</option>
+              <option value="Challenge">Challenge</option>
+              <option value="Question">Open Question</option>
+              <option value="Citation Needed">Citation Needed</option>
+            </select>
+          </div>
+          <textarea name="text" class="field-textarea" placeholder="Add your note, disagreement, or suggested revision..." required></textarea>
+          <div style="display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn-primary">Add Review Note</button>
+          </div>
+        </form>
+      </div>
+    `;
+  }
+
+  function bindCommentForm(root) {
+    const form = root.querySelector(".comment-form");
+    if (form) {
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const kind = form.dataset.commentKind;
+        const id = form.dataset.commentId;
+        const list = kind === "primitive" ? state.primitives : state.gaps;
+        const item = list.find(x => x.id === id);
+        if (!item) return;
+        item.comments = item.comments || [];
+        item.comments.push({
+          author: form.author.value.trim() || "Reviewer",
+          stance: form.stance.value,
+          text: form.text.value.trim(),
+          date: new Date().toISOString().slice(0, 10)
+        });
+        saveState();
+        renderPrimitives();
+        renderGaps();
+        openDrawer(kind, id);
+      });
+    }
+
+    root.querySelectorAll("[data-del-comment]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const kind = btn.dataset.delKind;
+        const id = btn.dataset.delId;
+        const idx = Number(btn.dataset.delComment);
+        const list = kind === "primitive" ? state.primitives : state.gaps;
+        const item = list.find(x => x.id === id);
+        if (!item || !item.comments) return;
+        item.comments.splice(idx, 1);
+        saveState();
+        renderPrimitives();
+        renderGaps();
+        openDrawer(kind, id);
+      });
+    });
+  }
+
+  function closeDrawer() {
+    activeDrawer = null;
+    const b = document.getElementById("drawer-backdrop");
+    b.classList.remove("open");
+    b.setAttribute("aria-hidden", "true");
+  }
+
+  /* ========================================================================
+   * EXPORT: SELF-CONTAINED HTML, REVIEW MARKDOWN, JSON
+   * ======================================================================== */
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportUpdatedHTML() {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector("body").classList.remove("edit-mode");
+    clone.querySelectorAll(".drawer-backdrop, .modal-backdrop").forEach(el => el.classList.remove("open"));
+    clone.querySelectorAll(".editable-field").forEach(el => el.setAttribute("contenteditable", "false"));
+    const scriptTag = clone.querySelector("#esa-state-data");
+    scriptTag.textContent = "\n" + JSON.stringify(state, null, 2) + "\n";
+    const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+    downloadFile(`esa-primitives-foundation-${state.updated}.html`, fullHtml, "text/html;charset=utf-8");
+    showToast("Downloaded self-contained edited HTML");
+  }
+
+  function buildReviewMarkdown() {
+    const lines = [
+      `# Enterprise Security Architecture Foundations: Review Packet`,
+      `Updated: ${state.updated} | Sources: SABSA (2005), TOGAF Risk & Security (2016), Explicit Security, Cybersecurity at Machine Speed`,
+      ``,
+      `## 1. Book Primitives & 4-Axis Ratings (1 to 5)`,
+      `| Primitive | Origin | Status | Rigor | Support | 20y Use | AI Era |`,
+      `|---|---|---|---:|---:|---:|---:|`
+    ];
+    state.primitives.forEach(p => {
+      const tag = p.status !== "load_bearing" ? "Invert/Retire" : isGoldmine(p) ? "Dormant Goldmine" : "Load-Bearing";
+      lines.push(`| ${p.name} | ${p.origin} | ${tag} | ${p.ratings.rigor} | ${p.ratings.corroboration} | ${p.ratings.adoption} | ${p.ratings.aiLeverage} |`);
+    });
+    lines.push(``, `## 2. Detailed Primitive Notes & Reviewer Comments`);
+    state.primitives.forEach(p => {
+      lines.push(`### ${p.name} (${p.origin})`);
+      lines.push(`- Citation: ${p.citation}`);
+      lines.push(`- Load-bearing rationale: ${p.whyLoadBearing}`);
+      lines.push(`- External corroboration: ${p.corroboration}`);
+      lines.push(`- 20-year adoption: ${p.adoptionWhy}`);
+      lines.push(`- AI-era leverage: ${p.aiEraValue}`);
+      (p.comments || []).forEach(c => lines.push(`- [${c.stance}] ${c.author} (${c.date}): ${c.text}`));
+      lines.push(``);
+    });
+    lines.push(`## 3. Ten Machine-Age Gaps (Missing from 2005/2016 Books)`);
+    state.gaps.forEach(g => {
+      lines.push(`### ${g.id.toUpperCase()}: ${g.name} [${g.severity}]`);
+      lines.push(`- 2005/2016 assumption: ${g.then}`);
+      lines.push(`- Machine-age requirement: ${g.now}`);
+      lines.push(`- Architectural fix: ${g.solution}`);
+      lines.push(`- Anchors: ${g.anchors}`);
+      (g.comments || []).forEach(c => lines.push(`- [${c.stance}] ${c.author} (${c.date}): ${c.text}`));
+      lines.push(``);
+    });
+    return lines.join("\n");
+  }
+
+  /* ========================================================================
+   * SEARCH MODAL
+   * ======================================================================== */
+  function openSearch() {
+    const m = document.getElementById("search-modal");
+    m.classList.add("open");
+    m.setAttribute("aria-hidden", "false");
+    const inp = document.getElementById("search-input");
+    inp.value = "";
+    renderSearchResults("");
+    setTimeout(() => inp.focus(), 20);
+  }
+
+  function closeModals() {
+    ["search-modal", "export-modal", "add-modal"].forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove("open");
+      el.setAttribute("aria-hidden", "true");
+    });
+  }
+
+  function renderSearchResults(q) {
+    const needle = q.trim().toLowerCase();
+    const hits = [];
+    state.primitives.forEach(p => {
+      const hay = `${p.name} ${p.origin} ${p.citation} ${p.summary} ${p.corroboration} ${p.aiEraValue} ${p.adoptionWhy}`.toLowerCase();
+      if (!needle || hay.includes(needle)) {
+        hits.push({ kind: "primitive", id: p.id, title: p.name, meta: `${p.origin} · AI ${p.ratings.aiLeverage}/5 · 20y Use ${p.ratings.adoption}/5` });
+      }
+    });
+    state.gaps.forEach(g => {
+      const hay = `${g.name} ${g.then} ${g.now} ${g.solution} ${g.anchors}`.toLowerCase();
+      if (!needle || hay.includes(needle)) {
+        hits.push({ kind: "gap", id: g.id, title: g.name, meta: `${g.severity} Gap · ${g.id.toUpperCase()}` });
+      }
+    });
+    const out = document.getElementById("search-results");
+    if (!hits.length) {
+      out.innerHTML = `<div style="padding:18px;color:var(--muted);text-align:center;">No matches for "${esc(q)}"</div>`;
+      return;
+    }
+    out.innerHTML = hits.slice(0, 14).map(h => `
+      <button type="button" class="search-hit" data-hit-kind="${h.kind}" data-hit-id="${esc(h.id)}">
+        <span style="font-weight:650;color:var(--ink);font-size:13.5px;">${esc(h.title)}</span>
+        <span style="font-size:11.5px;color:var(--muted);white-space:nowrap;">${esc(h.meta)}</span>
+      </button>
+    `).join("");
+    out.querySelectorAll(".search-hit").forEach(btn => {
+      btn.addEventListener("click", () => {
+        closeModals();
+        openDrawer(btn.dataset.hitKind, btn.dataset.hitId);
+      });
+    });
+  }
+
+  /* ========================================================================
+   * WIRE EVENTS & BOOT
+   * ======================================================================== */
+  function toggleEditMode(force) {
+    editMode = typeof force === "boolean" ? force : !editMode;
+    document.body.classList.toggle("edit-mode", editMode);
+    const btn = document.getElementById("btn-edit-mode");
+    btn.classList.toggle("edit-active", editMode);
+    btn.setAttribute("aria-pressed", String(editMode));
+    btn.textContent = editMode ? "Editing Active" : "Edit & Annotate";
+    document.getElementById("status-dot").classList.toggle("editing", editMode);
+    renderPrimitives();
+    renderGaps();
+    if (activeDrawer) openDrawer(activeDrawer.kind, activeDrawer.id);
+  }
+
+  document.querySelectorAll(".lens-stop").forEach(b => b.addEventListener("click", () => applyLens(b.dataset.lens)));
+  document.getElementById("btn-edit-mode").addEventListener("click", () => toggleEditMode());
+  document.getElementById("btn-home").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.getElementById("cta-maps").addEventListener("click", () => document.getElementById("sec-maps").scrollIntoView({ behavior: "smooth" }));
+  document.getElementById("cta-rubric").addEventListener("click", () => document.getElementById("sec-primitives").scrollIntoView({ behavior: "smooth" }));
+  document.getElementById("cta-gaps").addEventListener("click", () => document.getElementById("sec-gaps").scrollIntoView({ behavior: "smooth" }));
+
+  document.querySelectorAll("[data-diagram]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentDiagram = btn.dataset.diagram;
+      document.querySelectorAll("[data-diagram]").forEach(x => {
+        const on = x.dataset.diagram === currentDiagram;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-selected", String(on));
+      });
+      renderDiagram();
+    });
+  });
+
+  document.querySelectorAll("#prim-filters .filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll("#prim-filters .filter-pill").forEach(x => x.classList.toggle("active", x === btn));
+      renderPrimitives();
+    });
+  });
+
+  document.getElementById("prim-sort").addEventListener("change", e => {
+    currentSort = e.target.value;
+    renderPrimitives();
+  });
+
+  // Drawer & Modal Listeners
+  document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+  document.getElementById("drawer-backdrop").addEventListener("click", e => { if (e.target.id === "drawer-backdrop") closeDrawer(); });
+  document.getElementById("foot-sources").addEventListener("click", () => openDrawer("sources", "sources"));
+
+  document.getElementById("btn-search").addEventListener("click", openSearch);
+  document.getElementById("search-close").addEventListener("click", closeModals);
+  document.getElementById("search-input").addEventListener("input", e => renderSearchResults(e.target.value));
+  document.getElementById("search-modal").addEventListener("click", e => { if (e.target.id === "search-modal") closeModals(); });
+
+  function openExportModal() {
+    const m = document.getElementById("export-modal");
+    m.classList.add("open");
+    m.setAttribute("aria-hidden", "false");
+  }
+  document.getElementById("btn-export").addEventListener("click", openExportModal);
+  document.getElementById("foot-export").addEventListener("click", openExportModal);
+  document.getElementById("export-close").addEventListener("click", closeModals);
+  document.getElementById("export-modal").addEventListener("click", e => { if (e.target.id === "export-modal") closeModals(); });
+
+  document.getElementById("do-export-html").addEventListener("click", exportUpdatedHTML);
+  document.getElementById("btn-save-html-inline").addEventListener("click", exportUpdatedHTML);
+  document.getElementById("do-copy-md").addEventListener("click", () => {
+    const md = buildReviewMarkdown();
+    if (navigator.clipboard) navigator.clipboard.writeText(md).then(() => showToast("Copied review Markdown to clipboard"));
+    else { downloadFile(`esa-review-packet-${state.updated}.md`, md, "text/markdown;charset=utf-8"); showToast("Downloaded review Markdown"); }
+  });
+  document.getElementById("do-download-md").addEventListener("click", () => {
+    downloadFile(`esa-review-packet-${state.updated}.md`, buildReviewMarkdown(), "text/markdown;charset=utf-8");
+    showToast("Downloaded review Markdown");
+  });
+  document.getElementById("do-download-json").addEventListener("click", () => {
+    downloadFile(`esa-foundations-state-${state.updated}.json`, JSON.stringify(state, null, 2), "application/json");
+    showToast("Downloaded structured JSON");
+  });
+  document.getElementById("do-import-json").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const parsed = JSON.parse(String(r.result));
+        if (Array.isArray(parsed.primitives) && Array.isArray(parsed.gaps)) {
+          state = parsed;
+          saveState(true);
+          renderPrimitives();
+          renderGaps();
+          closeModals();
+          showToast("Imported review state JSON");
+        } else {
+          showToast("Invalid review JSON format");
+        }
+      } catch (err) {
+        showToast("Could not parse JSON file");
+      }
+    };
+    r.readAsText(f);
+    e.target.value = "";
+  });
+  document.getElementById("do-print").addEventListener("click", () => { closeModals(); window.print(); });
+
+  document.getElementById("btn-reset-edits").addEventListener("click", () => {
+    state = JSON.parse(JSON.stringify(BASELINE_STATE));
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    updateStats();
+    renderDiagram();
+    renderPrimitives();
+    renderGaps();
+    showToast("Reset to saved baseline");
+  });
+
+  // Add Custom Item
+  document.getElementById("btn-add-item").addEventListener("click", () => {
+    const m = document.getElementById("add-modal");
+    m.classList.add("open");
+    m.setAttribute("aria-hidden", "false");
+  });
+  document.getElementById("add-close").addEventListener("click", closeModals);
+  document.getElementById("add-cancel").addEventListener("click", closeModals);
+  document.getElementById("add-modal").addEventListener("click", e => { if (e.target.id === "add-modal") closeModals(); });
+  document.getElementById("add-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const kind = document.getElementById("new-kind").value;
+    const author = document.getElementById("new-author").value.trim() || "Reviewer";
+    const name = document.getElementById("new-name").value.trim();
+    const summary = document.getElementById("new-summary").value.trim();
+    const cite = document.getElementById("new-citation").value.trim() || "Proposed in review";
+    if (!name || !summary) return;
+
+    if (kind === "gap") {
+      const id = "g" + String(state.gaps.length + 1).padStart(2, "0");
+      state.gaps.push({
+        id, name, severity: "High", epistemic: "Proposed by " + author,
+        then: "Not addressed in 2005/2016 baseline.",
+        now: summary,
+        solution: "To be specified during architecture review.",
+        anchors: cite,
+        comments: [{ author, stance: "Question", text: "Proposed via editable HTML workbench.", date: new Date().toISOString().slice(0, 10) }]
+      });
+    } else {
+      const id = "p" + String(state.primitives.length + 1).padStart(2, "0");
+      state.primitives.push({
+        id, short: name.slice(0, 22), name, origin: "Proposed", layer: "Cross-Layer",
+        status: "load_bearing", epistemic: "Proposed by " + author,
+        citation: cite, summary, execSummary: summary,
+        whyLoadBearing: summary, corroboration: cite,
+        adoptionWhy: "Pending historical adoption review.",
+        aiEraValue: "Pending AI-era leverage review.",
+        operatingModelLink: "To be mapped.",
+        ratings: { rigor: 4, corroboration: 3, adoption: 2, aiLeverage: 4 },
+        comments: [{ author, stance: "Question", text: "Proposed via editable HTML workbench.", date: new Date().toISOString().slice(0, 10) }]
+      });
+    }
+    e.target.reset();
+    closeModals();
+    saveState(true);
+    renderPrimitives();
+    renderGaps();
+    showToast("Added to artifact and saved");
+  });
+
+  // Keyboard shortcuts (never hijack form fields or contenteditable)
+  document.addEventListener("keydown", e => {
+    const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || tag === "select" || (document.activeElement && document.activeElement.isContentEditable);
+    if (e.key === "Escape") {
+      closeDrawer();
+      closeModals();
+      return;
+    }
+    if (typing) return;
+    if (e.key === "/") {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  // Initial boot
+  setupHeroFocus();
+  updateStats();
+  renderDiagram();
+  renderPrimitives();
+  renderGaps();
+})();
+</script>
+</body>
+</html>

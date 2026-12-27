@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "body_of_knowledge": "esa-machine-era",
+  "parent_bodies": [
+    "Explicit Security",
+    "Cybersecurity at Machine Speed (AI-Native Cybersecurity Operating Model)"
+  ],
+  "sources": [
+    {
+      "doc_id": "sabsa_2005",
+      "title": "Enterprise Security Architecture: A Business-Driven Approach",
+      "authors": ["John Sherwood", "Andrew Clark", "David Lynas"],
+      "publisher": "CMP Books",
+      "year": 2005,
+      "pages": 597,
+      "page_offset": 25,
+      "role": "foundational-classic",
+      "license": "copyrighted-local-only",
+      "notes": "Primary 2005 reference for Business Attributes Profile (Table 6-2), two-way traceability, security domains, non-transitive trust (Table 10-1), logical services (Table 11-2), multi-tiered controls, and control loops."
+    },
+    {
+      "doc_id": "togaf_rs_2016",
+      "title": "Integrating Risk and Security within a TOGAF Enterprise Architecture",
+      "authors": ["The Open Group Security Forum", "The SABSA Institute"],
+      "publisher": "The Open Group",
+      "year": 2016,
+      "pages": 43,
+      "page_offset": 10,
+      "role": "foundational-classic",
+      "license": "copyrighted-local-only",
+      "notes": "Maps SABSA artifacts onto TOGAF ADM phases, anchoring Business Attributes in Requirements Management (Sec. 5.10) alongside Risk Appetite, Security Services Catalog, and Data Quality Ownership."
+    },
+    {
+      "doc_id": "oecd_1992",
+      "title": "Guidelines for the Security of Information Systems",
+      "authors": ["OECD"],
+      "publisher": "Organisation for Economic Co-operation and Development",
+      "year": 1992,
+      "role": "corroborating-standard",
+      "license": "public-reference",
+      "url": "https://one.oecd.org/document/OCDE/GD%2892%29190/en/pdf",
+      "notes": "Historical anchor for explicit accountability (Principle 1) and proportionality of security to reliance and potential harm (Principle 5)."
+    },
+    {
+      "doc_id": "nist_sp_800_12r1",
+      "title": "NIST SP 800-12 Rev. 1: An Introduction to Information Security",
+      "authors": ["Michael Nieles", "Kelley Dempsey", "Victoria Yan Pillitteri"],
+      "publisher": "NIST",
+      "year": 2017,
+      "role": "corroborating-standard",
+      "license": "public-domain",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf",
+      "notes": "Eight enduring security elements including mission support, proportionality (Sec. 2.3), and explicit accountability (Sec. 2.4)."
+    },
+    {
+      "doc_id": "nist_sp_800_160_v1r1",
+      "title": "NIST SP 800-160 Vol. 1 Rev. 1: Engineering Trustworthy Secure Systems",
+      "authors": ["Ron Ross", "Michael McEvilley", "Janet Carrier Oren"],
+      "publisher": "NIST",
+      "year": 2022,
+      "role": "corroborating-standard",
+      "license": "public-domain",
+      "url": "https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final",
+      "notes": "Systems security engineering lifecycle, stakeholder protection needs, and traceability."
+    },
+    {
+      "doc_id": "nist_sp_800_160_v2r1",
+      "title": "NIST SP 800-160 Vol. 2 Rev. 1: Developing Cyber-Resilient Systems",
+      "authors": ["Ron Ross", "Victoria Pillitteri", "Richard Graubart", "Deborah Bodeau", "Rosalie McQuaid"],
+      "publisher": "NIST",
+      "year": 2021,
+      "role": "corroborating-standard",
+      "license": "public-domain",
+      "url": "https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final",
+      "notes": "Cyber-resilient design principles, containment, and trustworthy recovery."
+    },
+    {
+      "doc_id": "nist_sp_800_207",
+      "title": "NIST SP 800-207: Zero Trust Architecture",
+      "authors": ["Scott Rose", "Oliver Borchert", "Stu Mitchell", "Sean Connelly"],
+      "publisher": "NIST",
+      "year": 2020,
+      "role": "corroborating-standard",
+      "license": "public-domain",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "notes": "Policy Decision Points, Policy Enforcement Points, and explicit per-request trust evaluation."
+    },
+    {
+      "doc_id": "nist_ai_rmf_1",
+      "title": "NIST AI Risk Management Framework (AI RMF 1.0)",
+      "authors": ["NIST"],
+      "publisher": "NIST",
+      "year": 2023,
+      "role": "corroborating-standard",
+      "license": "public-domain",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "notes": "Govern, Map, Measure, and Manage functions for socio-technical AI risk."
+    },
+    {
+      "doc_id": "owasp_llm_2025",
+      "title": "OWASP Top 10 for LLM Applications (including LLM06: Excessive Agency)",
+      "authors": ["OWASP"],
+      "publisher": "OWASP Foundation",
+      "year": 2025,
+      "role": "machine-age-threat-reference",
+      "license": "open-license",
+      "url": "https://genai.owasp.org/",
+      "notes": "Prompt injection, indirect context poisoning, and excessive agentic agency."
+    }
+  ]
+}

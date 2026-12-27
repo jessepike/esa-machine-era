@@ -1,0 +1,20 @@
+# Never commit copyrighted source texts or local full-text search indexes
+*.pdf
+*.epub
+*.mobi
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+corpus/raw/
+corpus/index/
+local/
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+*.tmp

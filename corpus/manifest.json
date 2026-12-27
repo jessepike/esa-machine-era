@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "body_of_knowledge": "esa-machine-era",
   "parent_bodies": [
     "Explicit Security",
@@ -20,7 +20,7 @@
     },
     {
       "doc_id": "togaf_rs_2016",
-      "title": "Integrating Risk and Security within a TOGAF Enterprise Architecture",
+      "title": "Integrating Risk and Security within a TOGAF Enterprise Architecture (Document G152)",
       "authors": ["The Open Group Security Forum", "The SABSA Institute"],
       "publisher": "The Open Group",
       "year": 2016,
@@ -61,7 +61,7 @@
       "role": "corroborating-standard",
       "license": "public-domain",
       "url": "https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final",
-      "notes": "Systems security engineering lifecycle, stakeholder protection needs, and traceability."
+      "notes": "Systems security engineering lifecycle, stakeholder protection needs, and traceability grounded in ISO/IEC/IEEE 15288."
     },
     {
       "doc_id": "nist_sp_800_160_v2r1",
@@ -87,25 +87,69 @@
     },
     {
       "doc_id": "nist_ai_rmf_1",
-      "title": "NIST AI Risk Management Framework (AI RMF 1.0)",
+      "title": "NIST AI Risk Management Framework (AI RMF 1.0) & Generative AI Profile (AI 600-1)",
       "authors": ["NIST"],
       "publisher": "NIST",
-      "year": 2023,
+      "year": 2024,
       "role": "corroborating-standard",
       "license": "public-domain",
-      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
-      "notes": "Govern, Map, Measure, and Manage functions for socio-technical AI risk."
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "notes": "Govern, Map, Measure, and Manage functions for socio-technical and generative AI risk."
     },
     {
-      "doc_id": "owasp_llm_2025",
-      "title": "OWASP Top 10 for LLM Applications (including LLM06: Excessive Agency)",
-      "authors": ["OWASP"],
+      "doc_id": "nist_nccoe_caisi_agent_iam_2026",
+      "title": "NIST NCCoE Software & AI Agent Identity and Authorization Concept Paper & CAISI AI Agent Standards Initiative",
+      "authors": ["NIST NCCoE", "NIST CAISI"],
+      "publisher": "NIST",
+      "year": 2026,
+      "role": "machine-age-standard",
+      "license": "public-domain",
+      "url": "https://www.nccoe.nist.gov/news-insights/new-concept-paper-identity-and-authority-software-agents",
+      "notes": "Ten design tenets separating deterministic external access control from prompt guardrails, cryptographic agent identities, and attenuated delegation tokens."
+    },
+    {
+      "doc_id": "csa_maestro_2025",
+      "title": "CSA MAESTRO: Multi-Agent Environment, Security, Threat, Risk, and Outcome",
+      "authors": ["Cloud Security Alliance"],
+      "publisher": "CSA",
+      "year": 2025,
+      "role": "machine-age-threat-reference",
+      "license": "public-reference",
+      "url": "https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro",
+      "notes": "Seven-layer threat-modeling framework for multi-agent AI stacks."
+    },
+    {
+      "doc_id": "owasp_agentic_2026",
+      "title": "OWASP Top 10 for Agentic Applications for 2026 (ASI01-ASI10)",
+      "authors": ["OWASP GenAI Security Project"],
       "publisher": "OWASP Foundation",
       "year": 2025,
       "role": "machine-age-threat-reference",
       "license": "open-license",
-      "url": "https://genai.owasp.org/",
-      "notes": "Prompt injection, indirect context poisoning, and excessive agentic agency."
+      "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+      "notes": "Published Dec 2025 covering multi-agent autonomy, RAG/memory poisoning, tool abuse, MCP/A2A protocols, and cascading failures."
+    },
+    {
+      "doc_id": "finos_calm_2026",
+      "title": "FINOS CALM: Common Architecture Language Model (Graduated 2026)",
+      "authors": ["FINOS Community"],
+      "publisher": "FINOS / Linux Foundation",
+      "year": 2026,
+      "role": "architecture-as-code-ecosystem",
+      "license": "open-license",
+      "url": "https://www.finos.org/blog/calm-graduation",
+      "notes": "JSON Schema architecture specs, CI/CD Spectral linting, and MCP servers for Git-native architecture-as-code."
+    },
+    {
+      "doc_id": "cncf_cedar_2025",
+      "title": "Cedar Policy Language (CNCF Sandbox 2025) & Open Policy Agent (CNCF Graduated)",
+      "authors": ["CNCF"],
+      "publisher": "Cloud Native Computing Foundation",
+      "year": 2025,
+      "role": "policy-as-code-ecosystem",
+      "license": "open-license",
+      "url": "https://www.cncf.io/projects/cedar/",
+      "notes": "Default-deny fine-grained authorization and automated policy verification for deterministic destination gates."
     }
   ]
 }

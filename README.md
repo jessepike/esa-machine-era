@@ -14,7 +14,8 @@ Where a domain architecture convention here conflicts with a durable commitment 
 ## What Lives Here
 
 - **[docs/esa-primitives-foundation.html](docs/esa-primitives-foundation.html)**: Self-contained, interactive, editable light-theme workbench evaluating 15 classic primitives from SABSA (2005) and the Open Group TOGAF Risk and Security Guide (2016) across four independent axes (Load-Bearing Rigor, External Corroboration, 20-Year Adoption, and AI-Era Leverage) alongside 10 Machine-Age architectural gaps and four interactive SVG reference maps. Open directly in any browser to explore, edit ratings or text, add reviewer challenges, and export updated HTML, Markdown review packets, or JSON.
-- **[docs/modern-edition-outline.md](docs/modern-edition-outline.md)**: Working outline for a proposed modern edition of enterprise security architecture for the machine era.
+- **[docs/community-landscape-2026.md](docs/community-landscape-2026.md)**: Verified 2018 to 2026 landscape audit of SABSA, TOGAF 10 and Open Group Security Forum, NIST NCCoE/CAISI Agent IAM, OWASP Agentic Top 10 (2026), CSA MAESTRO, FINOS CALM, Open Security Architecture, and Cedar/OPA.
+- **[docs/modern-edition-outline.md](docs/modern-edition-outline.md)**: Proposed 4-part modular and executable blueprint for *Enterprise Security Architecture for the Machine Era (ESA-ME)*.
 - **[corpus/manifest.json](corpus/manifest.json)** & **[corpus/README.md](corpus/README.md)**: Bibliographic manifest tracking both local-only copyrighted foundational texts and open public standards so you can build and extend a reusable local Body of Knowledge.
 - **[scripts/ingest_bok.py](scripts/ingest_bok.py)** & **[scripts/query_bok.py](scripts/query_bok.py)**: Reusable, domain-agnostic PDF, Markdown, and text ingestion and SQLite FTS5 query CLI (`bm25` ranking, exact book-page offsets, SHA-256 deduplication, metadata filtering). Designed to be reused across projects and extended with new sources.
 

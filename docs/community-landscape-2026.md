@@ -1,0 +1,54 @@
+# Enterprise Security Architecture Community Landscape (2018 to 2026)
+
+Status: Verified Landscape Synthesis (December 27, 2026)  
+Scope: Current state of SABSA, TOGAF and Open Group Security, and adjacent modern security architecture communities, separating verified public facts from analytical positioning recommendations.
+
+## 1. SABSA Current State (2018 to 2026)
+
+### Verified Facts
+
+- **No second edition of the 2005 textbook exists.** *Enterprise Security Architecture: A Business-Driven Approach* by John Sherwood, Andrew Clark, and David Lynas (copyrighted 2004, published 2005) remains the sole textbook edition through 2026.
+- **Incremental updates and white papers.** Core reference material remains *The SABSA White Paper (W100)*, online Executive Summary updates (circa 2020), and the **2018 SABSA Matrix Release Notes**, distributed via [The SABSA Institute](https://sabsa.org) and [David Lynas Consulting](https://davidlynas.com/insights-resources/resources/).
+- **NIST CSF 2.0 engagement.** In March 2023, The SABSA Institute submitted [Recommendations for the NIST Cybersecurity Framework 2.0](https://www.nist.gov/document/2023-03-17-sabsa508redacted-2pdf), mapping SABSA governance and strategy onto CSF 2.0's *Govern* function. Mappings to ISO/IEC 27001 and the Secure Controls Framework (SCF) remain largely practitioner- or partner-led because SABSA is a methodology rather than a control catalog.
+- **Cloud, DevSecOps, Zero Trust, and AI.** The SABSA Institute has not published a unified flagship specification for cloud-native delivery, DevSecOps, or agentic AI. Practical adaptation appears through partner essays, such as [David Lynas Consulting on Business Attributes Profiling for AI risk decisions](https://davidlynas.com/resources/sabsa-attributes-the-key-to-better-security-decisions-stakeholder-support/), and community crosswalks to NIST SP 800-207 Zero Trust.
+- **COSAC community themes (2023 to 2026).** [COSAC Ireland and COSAC APAC](https://cosac.net) remain the primary vendor-independent forums for SABSA practitioners, with 2023 to 2026 tracks shifting heavily toward AI governance (ISO/IEC 42001 and ISO/IEC 23894), shadow AI, whether AI amplifies or replaces security architects, and agentic AI's effect on dynamic security boundaries.
+- **Recurring practitioner critiques.** Across 2018 to 2026, three critiques recur consistently: heavyweight execution of the full 6x6 matrix outside large regulated enterprises, cadence mismatch between upfront blueprints and continuous CI/CD delivery, and the method-versus-catalog gap requiring manual stitching to NIST, ISO, SCF, or OSA.
+- **Trademark and IP posture.** **SABSA** is a registered trademark of The SABSA Institute (a UK Community Interest Company; governance noted in [TSI's NIST filing](https://www.nist.gov/document/040813sabsainstitutepdf)). Organizations may apply the methodology internally at no cost, while TSI holds copyright over official white papers, matrices, attribute taxonomies, diagrams, and training materials. Independent works should never use "SABSA" in a title, subtitle, or edition label (avoid "Modern SABSA" or "SABSA 2nd Edition"), should author all diagrams and taxonomies independently, and should carry an explicit non-affiliation notice.
+
+## 2. TOGAF & Open Group Security Current State (2018 to 2026)
+
+### Verified Facts
+
+- **TOGAF Standard, 10th Edition (April 2022).** Split the standard into stable *TOGAF Fundamental Content* and modular *TOGAF Series Guides* built to evolve faster for agile, cloud, and digital enterprises. Security remains a cross-cutting concern rather than a standalone ADM phase.
+- **Integrating Risk and Security within a TOGAF Enterprise Architecture (Document G152).** Originally published in March 2016 jointly by The Open Group Security Forum and The SABSA Institute, G152 was folded into the TOGAF Series Guides library for TOGAF 10 and anchors The Open Group's [Integrating Risk and Security credential](https://certification.opengroup.org/docs/Integrating-Risk-and-Security-Self-Study-Introduction.pdf). It has not been rewritten for autonomous or agentic systems.
+- **Open Enterprise Security Architecture (O-ESA, G112) & ArchiMate Overlay.** O-ESA (April 2011) and the ArchiMate Risk and Security modeling paper (January 2015) remain reference artifacts with no published agentic-AI edition through 2026.
+- **Open Zero Trust Architecture (2021 to 2026).** The Open Group's most active security architecture effort is the joint [Zero Trust Architecture Working Group](https://www.opengroup.org/forum/security-forum-0/zerotrustsecurityarchitecture), advancing *Zero Trust Core Principles*, the *Zero Trust Commandments* Guide (2022) into the *Zero Trust Commandments Standard* (2024 to 2025, featured at [The Open Group May 2025 Amsterdam track](https://www.opengroup.org/events/Amsterdam-2025-05/Security)), and *Zero Trust Reference Model* snapshots (2021 to 2025).
+- **Open FAIR.** Maintained through [Open FAIR](https://www.opengroup.org/open-fair) technical updates including *Open Group Risk Taxonomy (O-RT) v3.0.1* and *Open Group Risk Analysis (O-RA) v2.0.1* (November 2021), plus quantitative threat modeling guidance.
+
+## 3. Adjacent Modern Security Architecture & Architecture-as-Code Communities
+
+### Verified Facts & Scope Limits
+
+- **Open Security Architecture (OSA)** ([opensecurityarchitecture.org](https://www.opensecurityarchitecture.org/about/whats-new/)): Actively modernized in 2025 to 2026 past 56 core patterns (with cloud-native, AI model security, and supply-chain drafts), single-screen pattern maps with concrete test steps, 120+ standard mappings, and MCP server support for AI agents. Strong testable pattern library; stops short of executive-to-runtime methodology, delegated authority theory, and economic governance.
+- **NIST SP 800-160 Vol. 1 Rev. 1 (Nov 2022) & Vol. 2 Rev. 1 (Dec 2021)** ([Vol. 1](https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final), [Vol. 2](https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final)): Rigorous systems security and cyber-resiliency engineering anchored in ISO/IEC/IEEE 15288. Predates LLM autonomy, context-window boundaries, and architecture-as-code workflows.
+- **NIST AI RMF, NCCoE Agent Identity & CAISI AI Agent Standards Initiative**: *NIST AI RMF 1.0* (Jan 2023), *Generative AI Profile* ([NIST AI 600-1](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence), July 2024), NCCoE concept paper on [Software and AI Agent Identity and Authorization](https://www.nccoe.nist.gov/news-insights/new-concept-paper-identity-and-authority-software-agents) (comments into early 2026) with 10 agent IAM design tenets, and the February 2026 CAISI [AI Agent Standards Initiative](https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure). Separates deterministic access control from prompt guardrails cleanly; still early-stage IAM and standards guidance rather than a full enterprise security architecture or economic value model.
+- **CSA MAESTRO & OWASP Agentic AI Security**: Cloud Security Alliance released [MAESTRO](https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro) (Feb 6, 2025) as a 7-layer agentic threat-modeling framework. OWASP published *Agentic AI Threats and Mitigations* and the [OWASP Top 10 for Agentic Applications for 2026 (ASI01 to ASI10)](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) (Dec 9, 2025). Strong bottom-up threat taxonomies; no top-down business-attribute traceability, CFO economics, or symmetric omission/wrongful-refusal model.
+- **FINOS CALM (Common Architecture Language Model)**: Contributed by Morgan Stanley in late 2024, v1.0 in Aug 2025, and [Graduated within FINOS in Oct 2026](https://www.finos.org/blog/calm-graduation). JSON Schema architecture specs, CI/CD Spectral linting, and MCP servers adopted by major banks to stop diagram drift. Governs design-time topology and static compliance rules rather than runtime epistemic boundaries, delegated authority envelopes, or independent runtime Trust Signals.
+- **Threagile, Threat Modeling Manifesto & C4 Model**: [Threat Modeling Manifesto](https://threatmodelingmanifesto.org) (2020), [C4 Model](https://c4model.com), and [Threagile](https://threagile.io) bring Git-native threat modeling close to microservice code, but assume deterministic data flows rather than probabilistic agent reasoning.
+- **Policy-as-Code (OPA & Cedar)**: [Open Policy Agent](https://www.cncf.io/projects/open-policy-agent-opa/) (CNCF Graduated 2021) and [Cedar](https://www.cncf.io/projects/cedar/) (CNCF Sandbox Oct 8, 2025) deliver machine-speed, formally analyzable enforcement engines, but depend on an upstream architecture model to define authority envelopes, evidence rules, and business economics.
+
+## 4. Analytical Assessment: Genuine Whitespace (2026)
+
+Every surveyed community focuses either on **top-down human-speed governance** (SABSA, TOGAF, NIST AI RMF) or **bottom-up technical threats and enforcement code** (MAESTRO, OWASP Agentic, CALM, OPA, Cedar). Seven structural gaps remain open across the entire landscape:
+
+1. **Unified business-to-machine-speed traceability** connecting executive risk appetite directly to executable runtime invariants without manual translation.
+2. **Config-as-Identity (behavioral identity)** treating an agent's mutable bundle (model version, prompt, tools, MCP servers, memory) as a versioned principal whose drift automatically re-scopes or invalidates authority.
+3. **Delegated authority envelopes paired with speed-tiered destination gates** distinguishing automatic narrowing from human-gated widening across seconds, minutes, hours, and days.
+4. **Context-window trust boundaries and epistemic separation** between verified evidence and probabilistic interpretation so untrusted model reasoning can never directly authorize a state change.
+5. **Symmetric failure engineering** modeling omissions, delayed work, wrongful refusal, and outsider harm alongside breaches and unauthorized execution.
+6. **Out-of-band independent Trust Signals (TS1 to TS4)** produced outside the agent's execution plane to prevent agent self-certification and catch silent dependency drift.
+7. **CFO-grade value realization** accounting for safe autonomous throughput unlocked, assurance-as-code cost, wrongful-refusal cost, and expected loss alongside Open FAIR loss avoidance.
+
+## Scope & Verification Limits
+
+Publication years, standards statuses, and canonical URLs above were verified via live web search on December 27, 2026. Paywalled Open Group member working drafts behind login walls and private SABSA Institute Accredited Education Partner courseware were not inspected.
